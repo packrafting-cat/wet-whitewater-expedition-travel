@@ -1,8 +1,8 @@
-"""Generate the eight static pages for GitHub Pages."""
+"""Generate the static pages for Cloudflare Pages."""
 from html import escape
 from pathlib import Path
 
-from content import COPY, LANGUAGES
+from content import COPY, EXPEDITION_PHOTOS, LANGUAGES
 
 ROOT = Path(__file__).resolve().parent
 BRAND = 'Whitewater Expedition Travel'
@@ -11,64 +11,86 @@ ESERA = 'https://pirineorafting.com/expediciones-de-kayak-en-la-india/'
 NAV = ('india', 'nosotros', 'expediciones', 'colaboradores', 'galeria', 'blog', 'contacto')
 
 
-def home(locale):
-    return 'index.html' if locale == 'es' else f'{locale}/index.html'
+LOCALE_DIRS = {'en': '', 'es': 'en/es/', 'it': 'it/', 'fr': 'fr/'}
+WHATSAPP = 'https://wa.me/393397023364'
 
 
-def partner_page(locale):
-    return 'colaboradores.html' if locale == 'es' else f'{locale}/colaboradores.html'
+def page_path(locale, page):
+    if locale == 'en' and page == 'galeria.html':
+        return 'en/galeria.html'
+    return LOCALE_DIRS[locale] + page
 
 
-def render(locale, index, is_partners):
+def render(locale, index, page, target):
     def t(key):
         return escape(COPY[key][index])
 
     def items(key):
         return t(key).split('|')
 
-    base = '' if locale == 'es' else '../'
-    section_home = 'index.html' if is_partners else ''
-    nav = ''.join(
-        f'<a href="colaboradores.html"{" aria-current=page" if is_partners else ""}>{label}</a>'
-        if slug == 'colaboradores' else f'<a href="{section_home}#{slug}">{label}</a>'
-        for slug, label in zip(NAV, items('nav'), strict=True)
-    )
-    route = partner_page if is_partners else home
+    base = '../' * (len(Path(target).parts) - 1)
+    section_home = '' if page == 'index.html' else base + page_path(locale, 'index.html')
+    nav_items = []
+    for slug, label in zip(NAV, items('nav'), strict=True):
+        if slug in ('colaboradores', 'galeria'):
+            nav_page = slug + '.html'
+            href = base + page_path(locale, nav_page)
+            current = ' aria-current="page"' if page == nav_page else ''
+        else:
+            href = f'{section_home}#{slug}'
+            current = ''
+        nav_items.append(f'<a href="{href}"{current}>{label}</a>')
+    nav = ''.join(nav_items)
+
     languages = ''.join(
-        f'<a lang="{code}" hreflang="{code}" href="{base}{route(code)}"'
+        f'<a lang="{code}" hreflang="{code}" href="{base}{page_path(code, page)}"'
         f'{" aria-current=page" if code == locale else ""}>{name}</a>'
         for code, name in LANGUAGES.items()
     )
-    alternate = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}{route(code)}">' for code in LANGUAGES)
+    alternate = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}{page_path(code, page)}">' for code in LANGUAGES)
 
     def picture(name, alt, classes=''):
         return f'<img class="{classes}" loading="lazy" decoding="async" src="{base}assets/{name}.webp" alt="{alt}">'
 
-    if is_partners:
+    if page == 'colaboradores.html':
         partners = [
-            ('Govin Kayak', 'https://kayakgalicia.es/'),
-            ('Alfredo Govinda', 'https://aventuragredos.com/equipo/'),
-            ('Packrafting.cat', 'https://packrafting.cat/'),
+            ('Packrafting.cat', 'https://packrafting.cat/', 'partner-packrafting'),
+            ('Govin Kayak', 'https://kayakgalicia.es/', 'partner-govin'),
+            (t('partner_example'), '', 'partner-example'),
         ]
-        cards = ''.join(
-            f'<article><h2>{name}</h2><p>{desc}</p><a class="text-link" href="{url}">{t("partner_visit")}</a></article>'
-            for (name, url), desc in zip(partners, items('partners_desc'), strict=True)
-        )
+        descriptions = [*items('partners_desc'), 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.']
+        cards = []
+        for (name, url, photo), desc in zip(partners, descriptions, strict=True):
+            link = f'<a class="text-link" href="{url}">{t("partner_visit")}</a>' if url else ''
+            details = f'<p>{desc}</p>' if url else f'<p lang="la">{desc}</p>'
+            cards.append(f'<article>{picture(photo, "")}<div><h2>{name}</h2>{details}{link}</div></article>')
         main = f'''
         <section class="partner-hero">
-          <div class="wrap"><p class="eyebrow">WET</p><h1>{t('partners_title')}</h1><p>{t('partners_text')}</p></div>
+          <div class="wrap"><h1>{t('partners_title')}</h1><p>{t('partners_text')}</p></div>
         </section>
-        <section class="wrap section partner-grid">{cards}</section>'''
+        <section class="wrap section partner-grid">{''.join(cards)}</section>'''
+        title, description = t('partners_title'), t('partners_text')
+    elif page == 'galeria.html':
+        photos = ('group', 'rapids', 'camp', 'himalaya', *EXPEDITION_PHOTOS)
+        captions = [*items('photos'), *items('expedition_photos')]
+        gallery = ''.join(
+            f'<figure><a href="{base}assets/{name}.webp">{picture(name, caption)}</a>'
+            f'<figcaption>{caption}</figcaption></figure>'
+            for name, caption in zip(photos, captions, strict=True)
+        )
+        main = f'''
+        <section class="gallery-page section">
+          <div class="wrap"><p class="eyebrow">{t('india_label')}</p><h1>{t('gallery')}</h1></div>
+          <div class="gallery">{gallery}</div>
+        </section>'''
+        title, description = t('gallery'), t('india_intro')
     else:
         itinerary = ''.join(
             f'<div><dt>{day}</dt><dd>{description}</dd></div>'
             for day, description in zip(items('days'), items('itinerary'), strict=True)
         )
         facts = ''.join(f'<li>{fact}</li>' for fact in items('facts'))
-        gallery = ''.join(
-            f'<figure><a href="{base}assets/{name}.webp">{picture(name, caption)}</a><figcaption>{caption}</figcaption></figure>'
-            for name, caption in zip(('group', 'rapids', 'camp', 'himalaya'), items('photos'), strict=True)
-        )
+        title, description = 'WET', t('hero_text')
         stories = ''.join(
             f'<article><p class="eyebrow">{source}</p><h3><a href="{url}">{title}</a></h3><p>{t("read_story")}</p></article>'
             for source, url, title in zip(('Packrafting.cat', 'Rafting Ésera'), (CHRONICLE, ESERA), items('stories'), strict=True)
@@ -78,9 +100,9 @@ def render(locale, index, is_partners):
           <div class="wrap hero-inner">
             <p class="eyebrow">{BRAND}</p>
             <h1>{t('hero1')}<br><em>{t('hero2')}</em></h1>
-            <p class="hero-copy">{t('hero_text')}</p>
             <div class="buttons"><a class="button primary" href="#india">{t('hero_india')}</a>
               <a class="button outline" href="#contacto">{t('hero_contact')}</a></div>
+            <p class="hero-copy">{t('hero_text')}</p>
           </div>
           <div class="wrap hero-credit"><span>{t('hero_caption')}</span></div>
         </section>
@@ -111,33 +133,40 @@ def render(locale, index, is_partners):
             <p class="lead">{t('exp_text')}</p><a class="text-link" href="{CHRONICLE}">{t('read_story')}</a></div>
             {picture('confluence', 'Devprayag')}</div>
         </section>
-        <section id="galeria" class="wrap section"><h2>{t('gallery')}</h2><div class="gallery">{gallery}</div></section>
+        <section id="galeria" class="wrap section gallery-preview">
+          <a class="gallery-cover" href="{base}{page_path(locale, 'galeria.html')}">
+            {picture('group', '')}<div><h2>{t('gallery')}</h2><span class="button primary">{t('open_gallery')}</span></div>
+          </a>
+        </section>
         <section id="blog" class="blog section"><div class="wrap"><h2>{t('blog_title')}</h2><div class="stories">{stories}</div></div></section>
         <section id="contacto" class="contact section"><div class="wrap"><h2>{t('contact_title')}</h2><p class="lead">{t('contact_text')}</p>
-          <a class="button primary" href="https://wa.me/393397023364">{t('contact_button')}</a></div></section>'''
+          <a class="button primary" href="{WHATSAPP}">{t('contact_button')}</a></div></section>'''
     return f'''<!doctype html>
 <html lang="{locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t('partners_title') + ' · ' if is_partners else 'WET · '}{BRAND}</title>
-<meta name="description" content="{t('partners_text') if is_partners else t('hero_text')}">
+<title>{title} · {BRAND}</title>
+<meta name="description" content="{description}">
 {alternate}
 <link rel="icon" href="{base}assets/logo.webp" type="image/webp">
-{f'<link rel="preload" as="image" href="{base}assets/hero.webp">' if not is_partners else ''}
+{f'<link rel="preload" as="image" href="{base}assets/hero.webp">' if page == 'index.html' else ''}
 <link rel="stylesheet" href="{base}assets/site.css">
 <script src="{base}assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{t('skip')}</a>
 <header class="header"><div class="header-inner">
-  <a class="brand" href="index.html" aria-label="WET · {t('home')}"><img src="{base}assets/logo.webp" width="56" height="43" alt="WET"><span>Whitewater<br>Expedition Travel</span></a>
+  <a class="brand" href="{base}{page_path(locale, 'index.html')}" aria-label="WET · {t('home')}"><img src="{base}assets/logo.webp" width="56" height="43" alt="WET"><span>Whitewater<br>Expedition Travel</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span aria-hidden="true">☰</span> {t('menu')}</button>
   <nav id="navigation" aria-label="{t('menu')}">{nav}</nav>
   <details class="languages"><summary aria-label="{t('language')}">{locale.upper()}</summary><div>{languages}</div></details>
 </div></header>
 <main id="main">{main}</main>
 <footer><div class="wrap"><span>WET · {BRAND}</span><a href="{section_home}#contacto">{items('nav')[-1]}</a></div></footer>
+<a class="whatsapp-float" href="{WHATSAPP}" aria-label="{t('contact_button')}">
+  <img src="{base}assets/whatsapp.svg" width="31" height="31" alt="">
+</a>
 </body>
 </html>
 '''
@@ -145,10 +174,15 @@ def render(locale, index, is_partners):
 
 def build():
     for index, locale in enumerate(LANGUAGES):
-        for is_partners, route in ((False, home), (True, partner_page)):
-            target = ROOT / route(locale)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(locale, index, is_partners), encoding='utf-8')
+        for page in ('index.html', 'colaboradores.html', 'galeria.html'):
+            target = page_path(locale, page)
+            destinations = [target]
+            if locale == 'en' and page != 'galeria.html':
+                destinations.append('en/' + page)
+            for path in destinations:
+                output = ROOT / path
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(render(locale, index, page, path), encoding='utf-8')
 
 
 if __name__ == '__main__':

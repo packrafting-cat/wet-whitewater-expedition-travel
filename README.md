@@ -58,7 +58,7 @@ Cuando se confirme una salida, revisa a la vez las fechas, el precio y el itiner
 - **Estructura HTML:** `build.py`.
 - **Estilos, fotos y logo:** `assets/`.
 - **PDF enlazados en la web:** `dossiers/`.
-- **Páginas generadas:** castellano en la raíz e inglés, italiano y francés en `en/`, `it/` y `fr/`.
+- **Páginas generadas:** inglés en la raíz, castellano en `en/es/`, italiano en `it/` y francés en `fr/`. La galería tiene su propia página en cada idioma.
 
 Para actualizar las páginas y revisarlas en el ordenador desde la raíz del repositorio (Python 3.10+):
 

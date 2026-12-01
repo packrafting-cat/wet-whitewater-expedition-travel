@@ -43,10 +43,24 @@ COPY = {
 'contact_button': ('Escribir a Christian por WhatsApp', 'Message Christian on WhatsApp', 'Scrivi a Christian su WhatsApp', 'Écrire à Christian sur WhatsApp'),
 'partners_title': ('Colaboradores', 'Partners', 'Collaboratori', 'Partenaires'),
 'partners_text': ('Compartimos el río con guías, escuelas y comunidades de aguas bravas.', 'We share the river with guides, schools and whitewater communities.', 'Condividiamo il fiume con guide, scuole e comunità di acqua bianca.', 'Nous partageons la rivière avec des guides, des écoles et des communautés d’eau vive.'),
-'partners_desc': ('Escuela de kayak y equipo de guías con actividad en Galicia y Gredos.|Guía e instructor de kayak de aguas bravas, conocido como Fredy.|Asociación y comunidad de packraft que documenta rutas y expediciones.',
- 'Kayak school and guiding team active in Galicia and Gredos.|Whitewater kayak guide and instructor, known as Fredy.|Packraft association and community documenting routes and expeditions.',
- 'Scuola di kayak e team di guide attivi in Galizia e a Gredos.|Guida e istruttore di kayak d’acqua bianca, conosciuto come Fredy.|Associazione e comunità di packraft che documenta percorsi e spedizioni.',
- 'École de kayak et équipe de guides en Galice et dans le massif de Gredos.|Guide et moniteur de kayak d’eau vive, connu sous le nom de Fredy.|Association et communauté de packraft qui documente parcours et expéditions.'),
+'partners_desc': (
+ 'Asociación y comunidad de packraft que documenta rutas y expediciones.|Escuela de kayak y equipo de guías con actividad en Galicia y Gredos, con Alfredo Govinda (Fredy).',
+ 'Packraft association and community documenting routes and expeditions.|Kayak school and guiding team active in Galicia and Gredos, with Alfredo Govinda (Fredy).',
+ 'Associazione e comunità di packraft che documenta percorsi e spedizioni.|Scuola e team di guide di kayak attivi in Galizia e a Gredos, con Alfredo Govinda (Fredy).',
+ 'Association et communauté de packraft qui documente parcours et expéditions.|École de kayak et équipe de guides en Galice et dans le massif de Gredos, avec Alfredo Govinda (Fredy).'),
+'partner_example': ('Colaborador de ejemplo', 'Example partner', 'Collaboratore di esempio', 'Partenaire fictif'),
+'open_gallery': ('Ver la galería', 'View the gallery', 'Apri la galleria', 'Voir la galerie'),
+'expedition_photos': (
+ 'Kayak entre rápidos y rocas|Embarcaciones en una playa del Himalaya|Grupo de kayakistas en el cañón|Aguas turquesas entre paredes rocosas|Remando junto a la orilla|Packrafts en la playa|Campamento junto al río|Fuego en el campamento|Atardecer entre montañas|Charla del grupo antes de remar',
+ 'Kayaking through a rocky rapid|Boats on a Himalayan beach|Kayakers in the canyon|Turquoise water between rocky walls|Paddling by the riverbank|Packrafts on the beach|Riverside camp|Campfire by the river|Sunset over the mountains|Group briefing before paddling',
+ 'Kayak tra rapide e rocce|Barche su una spiaggia dell’Himalaya|Kayakisti nel canyon|Acqua turchese tra pareti rocciose|Pagaiando vicino alla riva|Packraft sulla spiaggia|Campo in riva al fiume|Fuoco al campo|Tramonto tra le montagne|Briefing prima della discesa',
+ 'Kayak dans un rapide rocheux|Embarcations sur une plage de l’Himalaya|Kayakistes dans le canyon|Eau turquoise entre les parois|Navigation près de la berge|Packrafts sur la plage|Bivouac au bord de l’eau|Feu au bivouac|Coucher de soleil sur les montagnes|Briefing avant la descente'),
 'partner_visit': ('Visitar la web', 'Visit website', 'Visita il sito', 'Visiter le site'),
 'home': ('Inicio', 'Home', 'Home', 'Accueil'),
 }
+
+EXPEDITION_PHOTOS = tuple(f'gallery/{name}' for name in (
+    'rock-garden', 'himalayan-beach', 'kayaks-in-canyon', 'turquoise-canyon',
+    'paddlers-at-eddy', 'packrafts-at-camp', 'river-camp', 'campfire',
+    'mountain-sunset', 'river-briefing',
+))
