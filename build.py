@@ -89,7 +89,8 @@ def render(locale, index, is_partners):
           <div class="wrap split">
             <div><p class="eyebrow">{t('india_label')}</p><h2>Mama Ganga<br>River Trip</h2>
               <p class="lead">{t('india_intro')}</p><ul class="facts">{facts}</ul>
-              <h3>{t('plan_title')}</h3><p>{t('plan_note')}</p><dl class="itinerary">{itinerary}</dl>
+              <h3>{t('plan_title')}</h3><p>{t('plan_note')}</p>
+              <p><a class="text-link" href="{base}dossiers/mama-ganga-river-trip-{locale}.pdf" hreflang="{locale}">{t('dossier_link')}</a></p><dl class="itinerary">{itinerary}</dl>
               <details class="logistics"><summary>{t('extra_title')}</summary><p>{t('extra')}</p></details>
               <a class="button primary" href="#contacto">{t('hero_contact')}</a>
             </div>
