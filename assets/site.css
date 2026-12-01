@@ -58,7 +58,7 @@ nav a, .languages a { text-decoration: none; padding: .55rem .65rem; font-size: 
   display: grid;
   align-items: end;
   padding-block: clamp(16rem, 40svh, 22rem) 4rem;
-  background-image: linear-gradient(0deg, #102447 4%, #10244700 43%), url('hero.webp');
+  background-image: linear-gradient(0deg, #102447 4%, #10244700 35%), url('hero.webp');
   background-size: 100% 22rem, auto 22rem;
   background-position: top center, left top;
 }
@@ -138,11 +138,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     min-height: 84svh;
     align-items: center;
     padding-block: 4rem;
-    background-image: linear-gradient(90deg, transparent 23%, #102447b8 36%, #102447f0 63%, #102447f5 100%), url('hero.webp');
+    background-image: linear-gradient(90deg, transparent 44%, #102447c9 52%, #102447f0 68%, #102447f5 100%), url('hero.webp');
     background-size: cover, auto max(100%, 62vw);
     background-position: center, right center;
   }
-  .hero-inner { width: min(100% - 5rem, 95rem); padding-left: 35%; }
+  .hero-inner { width: min(100% - 5rem, 95rem); padding-left: 43%; }
   .hero h1 { font-size: clamp(3rem, 5.9vw, 7rem); }
   .hero-copy { max-width: 46rem; }
   .hero-credit { text-align: left; text-shadow: 0 1px 5px var(--ink); }
