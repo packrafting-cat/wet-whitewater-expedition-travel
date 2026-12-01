@@ -26,13 +26,14 @@ def icon(name):
 
 def icon_link(name, label, url):
     if url:
-        return f'<a class="header-icon" href="{escape(url, quote=True)}" aria-label="{label}">{icon(name)}</a>'
+        new_tab = ' target="_blank" rel="noopener noreferrer"' if url.startswith(('https://', 'http://', 'mailto:')) else ''
+        return f'<a class="header-icon" href="{escape(url, quote=True)}"{new_tab} aria-label="{label}">{icon(name)}</a>'
     return f'<span class="header-icon pending" title="{label}" aria-label="{label}" role="img">{icon(name)}</span>'
 
 
 def header_contacts(t, contact_href):
     return f'''<div class="header-contacts">
-      <a class="header-phone" href="{TEL}" aria-label="{t('call')} {PHONE}">{icon('phone')}<span>{PHONE}</span></a>
+      <a class="header-phone" href="{TEL}" target="_blank" rel="noopener noreferrer" aria-label="{t('call')} {PHONE}">{icon('phone')}<span>{PHONE}</span></a>
       {icon_link('email', t('email'), 'mailto:' + EMAIL) if EMAIL else icon_link('email', t('email'), contact_href)}
       {icon_link('instagram', 'Instagram' if INSTAGRAM else 'Instagram · ' + t('pending'), INSTAGRAM)}
       {icon_link('youtube', 'YouTube' if YOUTUBE else 'YouTube · ' + t('pending'), YOUTUBE)}

@@ -64,3 +64,25 @@ EXPEDITION_PHOTOS = tuple(f'gallery/{name}' for name in (
     'paddlers-at-eddy', 'packrafts-at-camp', 'river-camp', 'campfire',
     'mountain-sunset', 'river-briefing',
 ))
+
+EXPEDITION_PHOTOS += tuple(f'gallery/{name}' for name in (
+    'kayaks-between-boulders', 'rapid-from-above', 'paddlers-in-formation',
+    'rocky-channel', 'yellow-packrafts', 'downstream-view', 'paddle-raised',
+    'green-kayak-in-canyon', 'red-kayak-at-shore', 'riverside-boulder',
+    'river-camp-from-water', 'boats-on-gravel', 'boats-ready-by-river',
+    'packraft-near-shore', 'carrying-river-gear', 'by-the-shuttle',
+    'paddling-past-riverside-building', 'kayaks-beneath-cliff',
+    'scouting-the-rapid', 'paddlers-on-the-bank',
+))
+
+MORE_PHOTO_CAPTIONS = (
+    'Kayaks entre grandes rocas|Rápido visto desde arriba|Remando en fila|Canal entre rocas|Packrafts amarillos en la orilla|Vista río abajo|Pala en alto|Kayak verde en el cañón|Kayak rojo en la orilla|Junto a una roca de la orilla|Campamento visto desde el río|Embarcaciones en una playa de grava|Preparativos junto al río|Packraft cerca de la orilla|Cargando el equipo|Junto al vehículo de apoyo|Remando frente a un edificio ribereño|Kayaks bajo un farallón|Reconociendo el rápido|Palistas en la orilla',
+    'Kayaks between large boulders|A rapid from above|Paddlers in a line|A channel between rocks|Yellow packrafts on the bank|Looking downstream|Paddle raised|A green kayak in the canyon|A red kayak on the bank|Beside a riverside boulder|Camp seen from the river|Boats on a gravel beach|Getting ready by the river|A packraft near the bank|Carrying river gear|Beside the shuttle vehicle|Paddling past a riverside building|Kayaks beneath a cliff|Scouting the rapid|Paddlers on the riverbank',
+    'Kayak tra grandi massi|Una rapida vista dall’alto|Kayak in fila|Un canale tra le rocce|Packraft gialli sulla riva|Vista verso valle|Pagaia alzata|Kayak verde nel canyon|Kayak rosso sulla riva|Accanto a un masso sulla riva|Il campo visto dal fiume|Barche su una spiaggia di ghiaia|Preparativi in riva al fiume|Packraft vicino alla riva|Trasporto dell’attrezzatura|Accanto al veicolo di supporto|In kayak davanti a un edificio sulla riva|Kayak sotto una parete rocciosa|Ricognizione della rapida|Kayakisti sulla riva',
+    'Kayaks entre de gros rochers|Un rapide vu d’en haut|Kayakistes en file|Un passage entre les rochers|Packrafts jaunes sur la berge|Vue vers l’aval|Pagaie levée|Un kayak vert dans le canyon|Un kayak rouge sur la berge|À côté d’un rocher sur la berge|Le bivouac vu du fleuve|Embarcations sur une plage de gravier|Préparatifs au bord du fleuve|Un packraft près de la berge|Transport du matériel|À côté du véhicule de navette|En kayak devant un bâtiment au bord de l’eau|Kayaks sous une paroi rocheuse|Reconnaissance du rapide|Kayakistes sur la berge',
+)
+
+COPY['expedition_photos'] = tuple(
+    f'{original}|{extra}'
+    for original, extra in zip(COPY['expedition_photos'], MORE_PHOTO_CAPTIONS, strict=True)
+)

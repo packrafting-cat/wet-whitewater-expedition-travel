@@ -85,7 +85,7 @@ def render(locale, index, page, target):
         descriptions = [*items('partners_desc'), 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.']
         cards = []
         for (name, url, photo), desc in zip(partners, descriptions, strict=True):
-            link = f'<a class="text-link" href="{url}">{t("partner_visit")}</a>' if url else ''
+            link = f'<a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer">{t("partner_visit")}</a>' if url else ''
             details = f'<p>{desc}</p>' if url else f'<p lang="la">{desc}</p>'
             cards.append(f'<article>{picture(photo, "")}<div><h2>{name}</h2>{details}{link}</div></article>')
         main = f'''
@@ -116,7 +116,7 @@ def render(locale, index, page, target):
         facts = ''.join(f'<li>{fact}</li>' for fact in items('facts'))
         title, description = 'WET', t('hero_text')
         stories = ''.join(
-            f'<article><p class="eyebrow">{source}</p><h3><a href="{url}">{title}</a></h3><p>{t("read_story")}</p></article>'
+            f'<article><p class="eyebrow">{source}</p><h3><a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a></h3><p>{t("read_story")}</p></article>'
             for source, url, title in zip(('Packrafting.cat', 'Rafting Ésera'), (CHRONICLE, ESERA), items('stories'), strict=True)
         )
         main = f'''
@@ -147,14 +147,14 @@ def render(locale, index, page, target):
           <h2>{t('about_title')}</h2>
           <div class="people">
             <article>{picture('christian', 'Christian Cuozzo')}<div><h3>Christian Cuozzo</h3><p>{t('christian')}</p>
-              <a class="text-link" href="https://www.instagram.com/chriscux/">@chriscux</a></div></article>
+              <a class="text-link" href="https://www.instagram.com/chriscux/" target="_blank" rel="noopener noreferrer">@chriscux</a></div></article>
             <article>{picture('matilde-placeholder', t('matilde_note'))}<div><h3>Matilde</h3>
               <p class="draft">{t('matilde_note')}</p><p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae arcu at erat viverra vulputate.</p></div></article>
           </div>
         </section>
         <section id="expediciones" class="expeditions section">
           <div class="wrap split"><div><p class="eyebrow">{t('india_label')} · 2026</p><h2>{t('exp_title')}</h2>
-            <p class="lead">{t('exp_text')}</p><a class="text-link" href="{CHRONICLE}">{t('read_story')}</a></div>
+            <p class="lead">{t('exp_text')}</p><a class="text-link" href="{CHRONICLE}" target="_blank" rel="noopener noreferrer">{t('read_story')}</a></div>
             {picture('confluence', 'Devprayag')}</div>
         </section>
         <section id="galeria" class="wrap section gallery-preview">
@@ -167,10 +167,10 @@ def render(locale, index, page, target):
           <div class="wrap contact-layout">
             <div class="contact-info">
               <h2>{t('contact_title')}</h2><p class="lead">{t('contact_text')}</p>
-              <a class="button primary" href="{WHATSAPP}">{t('contact_button')}</a>
+              <a class="button primary" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">{t('contact_button')}</a>
               <ul class="contact-methods">
-                <li><a href="{TEL}" aria-label="{t('call')} {PHONE}">{icon('phone')}{PHONE}</a></li>
-                <li><a href="mailto:{email}" aria-label="{t('email') if EMAIL else t('email_example')}: {email}">{icon('email')}{email}</a>{email_note}</li>
+                <li><a href="{TEL}" target="_blank" rel="noopener noreferrer" aria-label="{t('call')} {PHONE}">{icon('phone')}{PHONE}</a></li>
+                <li><a href="mailto:{email}" target="_blank" rel="noopener noreferrer" aria-label="{t('email') if EMAIL else t('email_example')}: {email}">{icon('email')}{email}</a>{email_note}</li>
               </ul>
             </div>
             {contact_form(t, base + page_path(locale, 'privacy.html'))}
@@ -210,10 +210,10 @@ def render(locale, index, page, target):
   <div><h2>{t('find_us')}</h2>
     <p class="footer-example">{t('address_example')}</p>
     <p>{EXAMPLE_ADDRESS}</p>
-    <ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{section_home}#contacto">{items('nav')[-1]}</a></li></ul>
+    <ul><li><a href="{TEL}" target="_blank" rel="noopener noreferrer">{PHONE}</a></li><li><a href="{section_home}#contacto">{items('nav')[-1]}</a></li></ul>
   </div>
 </div></footer>
-<a class="whatsapp-float" href="{WHATSAPP}" aria-label="{t('contact_button')}">
+<a class="whatsapp-float" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="{t('contact_button')}">
   <img src="{base}assets/whatsapp.svg" width="31" height="31" alt="">
 </a>
 </body>
