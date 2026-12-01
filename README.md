@@ -75,3 +75,9 @@ Abre [la vista local](http://localhost:8000/) e incluye las páginas HTML regene
 2. Rivedi il tuo profilo e mandaci il testo e la foto definitivi per la scheda di Matilde. Conferma anche le foto, i crediti e i collaboratori.
 3. Prova il contatto WhatsApp dal telefono. Dopo la pubblicazione, controlla il sito e il dossier in tutte e quattro le lingue.
 4. Condividi il link sul profilo Instagram e con i collaboratori. Quando confermi una nuova partenza, comunicaci i dati da aggiornare sul sito e nei PDF.
+
+## Configurar los canales de contacto
+
+En `contact.py`, añade la dirección pública confirmada de Chris en `EMAIL` y los enlaces oficiales en `INSTAGRAM` y `YOUTUBE`. Sustituye la dirección ficticia del pie por la confirmada, o elimina ese bloque si WET no publica un domicilio de contacto.
+
+Para activar el formulario, confirma el buzón receptor con Chris y configura una clave pública de [Web3Forms](https://docs.web3forms.com/getting-started/installation) para ese buzón. Completa y valida los textos legales en `LEGAL_COPY` antes de poner la clave pública en `WEB3FORMS_KEY`. Regenera las páginas con `python3 build.py`, sube el cambio y verifica con una consulta de prueba que Chris la recibe y puede responder al remitente.

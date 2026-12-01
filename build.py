@@ -2,6 +2,10 @@
 from html import escape
 from pathlib import Path
 
+from contact import (
+    CONTACT_COPY, EMAIL, EXAMPLE_ADDRESS, EXAMPLE_EMAIL, LEGAL_COPY,
+    LEGAL_PAGES, PHONE, TEL, WHATSAPP, contact_form, header_contacts, icon,
+)
 from content import COPY, EXPEDITION_PHOTOS, LANGUAGES
 
 ROOT = Path(__file__).resolve().parent
@@ -12,18 +16,19 @@ NAV = ('india', 'nosotros', 'expediciones', 'colaboradores', 'galeria', 'blog', 
 
 
 LOCALE_DIRS = {'en': '', 'es': 'en/es/', 'it': 'it/', 'fr': 'fr/'}
-WHATSAPP = 'https://wa.me/393397023364'
 
 
 def page_path(locale, page):
     if locale == 'en' and page == 'galeria.html':
         return 'en/galeria.html'
+    if page in LEGAL_PAGES:
+        return (LOCALE_DIRS[locale] or 'en/') + 'legal/' + page
     return LOCALE_DIRS[locale] + page
 
 
 def render(locale, index, page, target):
     def t(key):
-        return escape(COPY[key][index])
+        return escape((CONTACT_COPY if key in CONTACT_COPY else COPY)[key][index], quote=True)
 
     def items(key):
         return t(key).split('|')
@@ -52,7 +57,26 @@ def render(locale, index, page, target):
     def picture(name, alt, classes=''):
         return f'<img class="{classes}" loading="lazy" decoding="async" src="{base}assets/{name}.webp" alt="{alt}">'
 
-    if page == 'colaboradores.html':
+    legal_titles = dict(zip(LEGAL_PAGES, ('privacy', 'cookies', 'legal_notice'), strict=True))
+    legal_links = ''.join(
+        f'<li><a href="{base}{page_path(locale, legal_page)}">{t(label)}</a></li>'
+        for legal_page, label in legal_titles.items()
+    )
+    email = escape(EMAIL or EXAMPLE_EMAIL, quote=True)
+    email_note = '' if EMAIL else f'<small>{t("email_example")}</small>'
+    if page in LEGAL_PAGES:
+        title = t(legal_titles[page])
+        description = t('legal_draft')
+        heading_a, body_a, heading_b, body_b = map(escape, LEGAL_COPY[page][index])
+        main = f'''
+        <article class="wrap section legal-page">
+          <h1>{title}</h1>
+          <p class="form-note">{description}</p>
+          <h2>{heading_a}</h2><p>{body_a}</p>
+          <h2>{heading_b}</h2><p>{body_b}</p>
+          <a class="text-link" href="{section_home}#contacto">{items('nav')[-1]}</a>
+        </article>'''
+    elif page == 'colaboradores.html':
         partners = [
             ('Packrafting.cat', 'https://packrafting.cat/', 'partner-packrafting'),
             ('Govin Kayak', 'https://kayakgalicia.es/', 'partner-govin'),
@@ -139,8 +163,19 @@ def render(locale, index, page, target):
           </a>
         </section>
         <section id="blog" class="blog section"><div class="wrap"><h2>{t('blog_title')}</h2><div class="stories">{stories}</div></div></section>
-        <section id="contacto" class="contact section"><div class="wrap"><h2>{t('contact_title')}</h2><p class="lead">{t('contact_text')}</p>
-          <a class="button primary" href="{WHATSAPP}">{t('contact_button')}</a></div></section>'''
+        <section id="contacto" class="contact section">
+          <div class="wrap contact-layout">
+            <div class="contact-info">
+              <h2>{t('contact_title')}</h2><p class="lead">{t('contact_text')}</p>
+              <a class="button primary" href="{WHATSAPP}">{t('contact_button')}</a>
+              <ul class="contact-methods">
+                <li><a href="{TEL}" aria-label="{t('call')} {PHONE}">{icon('phone')}{PHONE}</a></li>
+                <li><a href="mailto:{email}" aria-label="{t('email') if EMAIL else t('email_example')}: {email}">{icon('email')}{email}</a>{email_note}</li>
+              </ul>
+            </div>
+            {contact_form(t, base + page_path(locale, 'privacy.html'))}
+          </div>
+        </section>'''
     return f'''<!doctype html>
 <html lang="{locale}">
 <head>
@@ -149,6 +184,7 @@ def render(locale, index, page, target):
 <title>{title} · {BRAND}</title>
 <meta name="description" content="{description}">
 {alternate}
+{'<meta name="robots" content="noindex">' if page in LEGAL_PAGES else ''}
 <link rel="icon" href="{base}assets/logo.webp" type="image/webp">
 {f'<link rel="preload" as="image" href="{base}assets/hero.webp">' if page == 'index.html' else ''}
 <link rel="stylesheet" href="{base}assets/site.css">
@@ -160,10 +196,23 @@ def render(locale, index, page, target):
   <a class="brand" href="{base}{page_path(locale, 'index.html')}" aria-label="WET · {t('home')}"><img src="{base}assets/logo.webp" width="56" height="43" alt="WET"><span>Whitewater<br>Expedition Travel</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span aria-hidden="true">☰</span> {t('menu')}</button>
   <nav id="navigation" aria-label="{t('menu')}">{nav}</nav>
+  {header_contacts(t, section_home + "#contacto")}
   <details class="languages"><summary aria-label="{t('language')}">{locale.upper()}</summary><div>{languages}</div></details>
 </div></header>
 <main id="main">{main}</main>
-<footer><div class="wrap"><span>WET · {BRAND}</span><a href="{section_home}#contacto">{items('nav')[-1]}</a></div></footer>
+<footer class="footer"><div class="wrap footer-grid">
+  <div>
+    <a class="footer-logo" href="{base}{page_path(locale, 'index.html')}"><img src="{base}assets/logo.webp" width="72" height="55" alt="WET"></a>
+    <p>{t('hero_text')}</p>
+    <p>Christian Cuozzo</p>
+  </div>
+  <div><h2>{t('legal_info')}</h2><ul>{legal_links}</ul></div>
+  <div><h2>{t('find_us')}</h2>
+    <p class="footer-example">{t('address_example')}</p>
+    <p>{EXAMPLE_ADDRESS}</p>
+    <ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{section_home}#contacto">{items('nav')[-1]}</a></li></ul>
+  </div>
+</div></footer>
 <a class="whatsapp-float" href="{WHATSAPP}" aria-label="{t('contact_button')}">
   <img src="{base}assets/whatsapp.svg" width="31" height="31" alt="">
 </a>
@@ -174,10 +223,10 @@ def render(locale, index, page, target):
 
 def build():
     for index, locale in enumerate(LANGUAGES):
-        for page in ('index.html', 'colaboradores.html', 'galeria.html'):
+        for page in ('index.html', 'colaboradores.html', 'galeria.html', *LEGAL_PAGES):
             target = page_path(locale, page)
             destinations = [target]
-            if locale == 'en' and page != 'galeria.html':
+            if locale == 'en' and page in ('index.html', 'colaboradores.html'):
                 destinations.append('en/' + page)
             for path in destinations:
                 output = ROOT / path
