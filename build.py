@@ -1,3 +1,4 @@
+from legal import LEGAL_DETAILS, LEGAL_REFERENCES
 """Generate the static pages for Cloudflare Pages."""
 from html import escape
 from pathlib import Path
@@ -67,13 +68,16 @@ def render(locale, index, page, target):
     if page in LEGAL_PAGES:
         title = t(legal_titles[page])
         description = t('legal_draft')
-        heading_a, body_a, heading_b, body_b = map(escape, LEGAL_COPY[page][index])
+        overview = LEGAL_COPY[page][index]
+        sections = (*zip(overview[::2], overview[1::2]), *LEGAL_DETAILS[page][index])
+        legal_content = ''.join(f'<h2>{escape(heading)}</h2><p>{escape(body)}</p>' for heading, body in sections)
+        reference, reference_url = LEGAL_REFERENCES[page]
         main = f'''
         <article class="wrap section legal-page">
           <h1>{title}</h1>
           <p class="form-note">{description}</p>
-          <h2>{heading_a}</h2><p>{body_a}</p>
-          <h2>{heading_b}</h2><p>{body_b}</p>
+          {legal_content}
+          <p><a class="text-link" href="{reference_url}" target="_blank" rel="noopener noreferrer">{reference}</a></p>
           <a class="text-link" href="{section_home}#contacto">{items('nav')[-1]}</a>
         </article>'''
     elif page == 'colaboradores.html':
@@ -136,7 +140,7 @@ def render(locale, index, page, target):
             <div><p class="eyebrow">{t('india_label')}</p><h2>Mama Ganga<br>River Trip</h2>
               <p class="lead">{t('india_intro')}</p><ul class="facts">{facts}</ul>
               <h3>{t('plan_title')}</h3><p>{t('plan_note')}</p>
-              <p><a class="text-link" href="{base}dossiers/mama-ganga-river-trip-{locale}.pdf" hreflang="{locale}">{t('dossier_link')}</a></p><dl class="itinerary">{itinerary}</dl>
+              <p><a class="text-link" href="{base}dossiers/mama-ganga-river-trip-{locale}.pdf" hreflang="{locale}" target="_blank" rel="noopener noreferrer">{t('dossier_link')}</a></p><dl class="itinerary">{itinerary}</dl>
               <details class="logistics"><summary>{t('extra_title')}</summary><p>{t('extra')}</p></details>
               <a class="button primary" href="#contacto">{t('hero_contact')}</a>
             </div>
@@ -194,9 +198,9 @@ def render(locale, index, page, target):
 <a class="skip" href="#main">{t('skip')}</a>
 <header class="header"><div class="header-inner">
   <a class="brand" href="{base}{page_path(locale, 'index.html')}" aria-label="WET · {t('home')}"><img src="{base}assets/logo.webp" width="56" height="43" alt="WET"><span>Whitewater<br>Expedition Travel</span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span aria-hidden="true">☰</span> {t('menu')}</button>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="{t('menu')}" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="navigation" aria-label="{t('menu')}">{nav}</nav>
-  {header_contacts(t, section_home + "#contacto")}
+  {header_contacts(t, section_home + "#contacto", base)}
   <details class="languages"><summary aria-label="{t('language')}">{locale.upper()}</summary><div>{languages}</div></details>
 </div></header>
 <main id="main">{main}</main>
