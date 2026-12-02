@@ -2,49 +2,19 @@
 
 Web de expediciones de kayak en aguas bravas. La primera expedición que presentamos es **Mama Ganga River Trip**, en el Himalaya indio. La web está en castellano, inglés, italiano y francés. Incluye la expedición, el equipo, colaboradores, galería, crónicas y contacto por WhatsApp.
 
-## 1. Chris, revisa la primera versión
-
-- **Expedición a la India.** Confirma el itinerario de la próxima edición, las fechas, el precio, qué incluye el viaje y el nivel requerido. La web distingue el programa del dossier original de la crónica de 2026.
-- **Equipo.** Revisa tu presentación y envíanos el texto y la foto definitivos de Matilde. Su ficha contiene texto e imagen provisionales.
-- **Fotos y colaboradores.** Confirma las imágenes que podemos publicar y cómo presentar a los colaboradores. Si alguna foto necesita crédito, indícanos el nombre que debemos mostrar.
-- **Contacto.** Comprueba desde el móvil que el botón de WhatsApp abre una conversación contigo. Decide si quieres añadir también un correo de WET.
-
 ### Dossier de Mama Ganga River Trip
 
-Cada versión de la web enlaza a su PDF desde la sección **India**. Los PDF se sirven desde la propia web.
+Cada versión de la web enlaza a su PDF desde la sección **India**. Los PDF se sirven desde la propia web. Són borradores de lo que habría hay que repasarlos...
 
 [Castellano](dossiers/mama-ganga-river-trip-es.pdf) · [English](dossiers/mama-ganga-river-trip-en.pdf) · [Italiano](dossiers/mama-ganga-river-trip-it.pdf) · [Français](dossiers/mama-ganga-river-trip-fr.pdf)
 
-## 2. Publica la web en Cloudflare Pages
+## 2. La web de ejemplo
 
-En GitHub, la rama de producción es `main`. Si el proyecto ya existe en Cloudflare Pages, abre ese proyecto y revisa sus ajustes. Para darlo de alta por primera vez:
-
-1. En el [panel de Cloudflare](https://dash.cloudflare.com/), abre **Workers & Pages → Create application → Pages → Import an existing Git repository**.
-2. Conecta GitHub, autoriza el repositorio `packrafting-cat/wet-whitewater-expedition-travel` y selecciónalo.
-3. Pulsa **Begin setup** y usa esta configuración:
-
-   | Campo | Valor |
-   | --- | --- |
-   | Project name | `wet-whitewater-expedition-travel`, si está disponible |
-   | Production branch | `main` |
-   | Framework preset | `None` |
-   | Root directory | Vacío |
-   | Build output directory | `dist` |
-
-   Pega este comando en **Build command**:
-
-   ```sh
-   mkdir -p dist && cp -R index.html colaboradores.html assets dossiers en it fr dist/
-   ```
-
-4. Pulsa **Save and Deploy**. Abre la dirección `*.pages.dev` que indique Cloudflare. Prueba los cuatro idiomas, sus PDF y WhatsApp.
-5. Los cambios que entren en `main` activarán un nuevo despliegue. Los cambios en otras ramas se pueden revisar mediante las previsualizaciones de Cloudflare Pages.
-
-[Guía de Cloudflare Pages con GitHub](https://developers.cloudflare.com/pages/get-started/git-integration/)
+https://wet-whitewater-expedition-travel.pages.dev/
 
 ## 3. Decide el dominio y el correo
 
-Puedes empezar con la dirección `*.pages.dev` del plan gratuito. Si más adelante eliges un dominio propio, regístralo a tu nombre o al del proyecto, revisa el coste de renovación y conéctalo desde **Custom domains**. El dominio y un buzón con correo propio se contratan por separado. [Guía de dominios en Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+Puedes empezar con la dirección `*.pages.dev` del plan gratuito. Si más adelante eliges un dominio propio, lo podemos registrar, es facil de hacer los puedes hacer tu mismo o te puedo ayudar
 
 ## 4. Comparte el enlace
 
