@@ -1,53 +1,50 @@
-# WET · Whitewater Expedition Travel
+# Tu identidad digital paso a paso
 
-Web de expediciones de kayak en aguas bravas. La primera expedición que presentamos es **Mama Ganga River Trip**, en el Himalaya indio. La web está en castellano, inglés, italiano y francés. Incluye la expedición, el equipo, colaboradores, galería, crónicas y contacto por WhatsApp.
+Chris, la idea es que la gente encuentre **WET · Whitewater Expedition Travel**, entienda cómo son tus expediciones de kayak en aguas bravas y sepa cómo contactar contigo. Podemos empezar con la expedición a la India, un correo del proyecto y los canales que quieras atender.
+
+## 1. Elige el nombre y decide si quieres un dominio
+
+Usa **WET · Whitewater Expedition Travel** como nombre de referencia en la web, el dossier y las redes. Podemos empezar con la dirección de pruebas y buscar un dominio propio cuando quieras dar el paso. Si te interesa un `.com`, buscaremos uno fácil de escribir y recordar. Si decides registrarlo, que quede a tu nombre o al del negocio.
+
+## 2. Crea un correo para el proyecto
+
+Un Gmail dedicado a WET es una opción sencilla para empezar. Si prefieres una dirección con tu propio dominio, podemos valorar un servicio como Google Workspace. Elige el buzón que quieras usar para responder a consultas y activa la verificación en dos pasos.
+
+## 3. Revisa la web de pruebas
+
+**[Ver la web de pruebas de WET](https://wet-whitewater-expedition-travel.pages.dev/)**
+
+La primera versión está en castellano, inglés, italiano y francés. Presenta Mama Ganga River Trip, el equipo, los colaboradores y la galería. Al revisarla, fíjate en si queda claro cómo es el viaje, a quién va dirigido y cómo escribirte por WhatsApp.
 
 ### Dossier de Mama Ganga River Trip
 
-Cada versión de la web enlaza a su PDF desde la sección **India**. Los PDF se sirven desde la propia web. Són borradores de lo que habría hay que repasarlos...
+El dossier amplía el programa de la expedición al Himalaya indio. Estas versiones son borradores. Antes de compartirlas como oferta, revisaremos el itinerario, las fechas, el precio, los servicios incluidos y el nivel de kayak requerido.
 
 [Castellano](dossiers/mama-ganga-river-trip-es.pdf) · [English](dossiers/mama-ganga-river-trip-en.pdf) · [Italiano](dossiers/mama-ganga-river-trip-it.pdf) · [Français](dossiers/mama-ganga-river-trip-fr.pdf)
 
-## 2. La web de ejemplo
+## 4. Presenta WET en Instagram
 
-https://wet-whitewater-expedition-travel.pages.dev/
+Puedes dar a conocer WET desde [@chriscux](https://www.instagram.com/chriscux/) o abrir un perfil propio para el proyecto. Pon el enlace de la web en la bio y explica en una línea qué expediciones organizas. Para empezar, puedes publicar una presentación, una galería de la India y un vídeo que enseñe cómo es un día de río y campamento.
 
-## 3. Decide el dominio y el correo
+## 5. Valora un Perfil de Empresa en Google
 
-Puedes empezar con la dirección `*.pages.dev` del plan gratuito. Si más adelante eliges un dominio propio, lo podemos registrar, es facil de hacer los puedes hacer tu mismo o te puedo ayudar
+Si la actividad cumple los requisitos, un perfil en Google puede reunir el enlace a la web, los datos de contacto, fotos y reseñas de participantes. Tiene sentido valorarlo cuando esté claro desde dónde opera WET y cómo atiende en persona a sus clientes. [Guía del Perfil de Empresa en Google](https://support.google.com/business/answer/3038177?hl=es)
 
-## 4. Comparte el enlace
+## 6. Presenta el proyecto en sitios afines
 
-Añade la dirección de la web a la bio de [@chriscux](https://www.instagram.com/chriscux/) o al perfil que decidas dedicar a WET. Puedes presentar primero el proyecto y luego compartir el dossier y una crónica de India. Si Govin Kayak o Packrafting.cat presentan una salida, pueden enlazar a la página de la expedición.
+Podemos compartir WET con escuelas de kayak, clubes y comunidades de aguas bravas. Govin Kayak y Packrafting.cat son buenos puntos de partida. La crónica del Alaknanda y el Ganges en el blog de Packrafting.cat también puede llevar a los lectores al dossier y al contacto de WET.
 
-## 5. Mantén al día la web
+## 7. Mide qué funciona
 
-Cuando se confirme una salida, revisa a la vez las fechas, el precio y el itinerario en la web y los dosieres. Para pedir una actualización, envía el texto definitivo, las fotos con sus créditos y la fecha a partir de la cual puede publicarse.
+Cuando tengamos la dirección definitiva, podemos dar de alta la web en Google Search Console para ver cómo la encuentra la gente. Al principio también basta con preguntar a quienes escriban si han llegado por Instagram, una crónica o una recomendación.
 
-- **Textos y traducciones:** `content.py`.
-- **Estructura HTML:** `build.py`.
-- **Estilos, fotos y logo:** `assets/`.
-- **PDF enlazados en la web:** `dossiers/`.
-- **Páginas generadas:** inglés en la raíz, castellano en `en/es/`, italiano en `it/` y francés en `fr/`. La galería tiene su propia página en cada idioma.
+## 8. Decide cuándo ampliar la web
 
-Para actualizar las páginas y revisarlas en el ordenador desde la raíz del repositorio (Python 3.10+):
+Con una primera expedición bien explicada ya hay un enlace que compartir. Cuando haya más destinos o fechas confirmadas, podemos dar a cada viaje su propia ficha con nivel, temporada, itinerario y servicios incluidos. Si empieza a haber varias salidas abiertas a la vez, podemos valorar un calendario o un sistema de reservas.
 
-```sh
-python3 build.py
-python3 -m http.server 8000
-```
+## Qué necesito de ti para seguir
 
-Abre [la vista local](http://localhost:8000/) e incluye las páginas HTML regeneradas en el mismo cambio de GitHub. La fotografía provisional de la ficha de Matilde procede de [Pexels](https://www.pexels.com/photo/1365425/).
-
-## In breve, per Chris
-
-1. Conferma itinerario, date, prezzo, livello richiesto e servizi inclusi per la prossima spedizione in India.
-2. Rivedi il tuo profilo e mandaci il testo e la foto definitivi per la scheda di Matilde. Conferma anche le foto, i crediti e i collaboratori.
-3. Prova il contatto WhatsApp dal telefono. Dopo la pubblicazione, controlla il sito e il dossier in tutte e quattro le lingue.
-4. Condividi il link sul profilo Instagram e con i collaboratori. Quando confermi una nuova partenza, comunicaci i dati da aggiornare sul sito e nei PDF.
-
-## Configurar los canales de contacto
-
-En `contact.py`, añade la dirección pública confirmada de Chris en `EMAIL` y los enlaces oficiales en `INSTAGRAM` y `YOUTUBE`. Sustituye la dirección ficticia del pie por la confirmada, o elimina ese bloque si WET no publica un domicilio de contacto.
-
-Para activar el formulario, confirma el buzón receptor con Chris y configura una clave pública de [Web3Forms](https://docs.web3forms.com/getting-started/installation) para ese buzón. Completa y valida los textos legales en `LEGAL_COPY` antes de poner la clave pública en `WEB3FORMS_KEY`. Regenera las páginas con `python3 build.py`, sube el cambio y verifica con una consulta de prueba que Chris la recibe y puede responder al remitente.
+1. Confirma el nombre público de WET y si te interesa reservar un dominio propio.
+2. Elige el correo y el perfil de Instagram que quieres usar. Confirma el número de WhatsApp para las consultas.
+3. Revisa el programa de la India y confirma qué datos podemos publicar sobre la próxima salida.
+4. Revisa tu presentación y pásame la foto y el texto de Matilde, junto con los créditos de las imágenes que quieras usar.
