@@ -9,7 +9,7 @@ COPY = {
 'school_cta': ('Preguntar a Chris por la escuela', 'Ask Chris about the school', 'Chiedi a Chris della scuola', 'Contacter Chris au sujet de l’école'),
 'school_photo_1': ('Kayakistas en la orilla', 'Kayakers on the riverbank', 'Kayakisti sulla riva', 'Kayakistes sur la berge'),
 'school_photo_2': ('Un rápido entre rocas bajo un puente de piedra', 'A rocky rapid below a stone bridge', 'Una rapida tra le rocce sotto un ponte di pietra', 'Un rapide rocheux sous un pont de pierre'),
-'school_photo_3': ('Kayak azul en un rápido de Valsesia', 'Blue kayak in a Valsesia rapid', 'Kayak blu in una rapida della Valsesia', 'Kayak bleu dans un rapide de Valsesia'),
+'school_photo_3': ('Kayak amarillo bajando una cascada en Valsesia', 'Yellow kayak dropping over a waterfall in Valsesia', 'Kayak giallo in discesa su una cascata in Valsesia', 'Kayak jaune franchissant une cascade en Valsesia'),
 'school_album': ('Ver el álbum de Valsesia', 'See the Valsesia photo album', 'Guarda l’album della Valsesia', 'Voir l’album de Valsesia'),
 'menu': ('Menú', 'Menu', 'Menu', 'Menu'),
 'language': ('Idioma', 'Language', 'Lingua', 'Langue'),
