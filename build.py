@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 BRAND = 'Whitewater Expedition Travel'
 CHRONICLE = 'https://blog.packrafting.cat/kayak-packraft-en-los-rios-alaknanda-ganges-india-mama-ganges-expedition'
 ESERA = 'https://pirineorafting.com/expediciones-de-kayak-en-la-india/'
-NAV = ('india', 'nosotros', 'expediciones', 'colaboradores', 'galeria', 'blog', 'contacto')
+NAV = ('india', 'valsesia', 'nosotros', 'expediciones', 'colaboradores', 'galeria', 'blog', 'contacto')
 
 
 LOCALE_DIRS = {'en': '', 'es': 'en/es/', 'it': 'it/', 'fr': 'fr/'}
@@ -145,6 +145,24 @@ def render(locale, index, page, target):
               <a class="button primary" href="#contacto">{t('hero_contact')}</a>
             </div>
             <figure class="map"><a href="{base}assets/map.webp">{picture('map', t('map_caption'))}</a><figcaption>{t('map_caption')}</figcaption></figure>
+          </div>
+        </section>
+        <section id="valsesia" class="section valsesia">
+          <div class="wrap">
+            <div class="valsesia-copy">
+              <h2>{t('school_title')}</h2>
+              <p class="lead">{t('school_intro')}</p>
+              <p>{t('school_detail')}</p>
+              <div class="buttons">
+                <a class="button primary" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">{t('school_cta')}</a>
+                <a class="text-link" href="https://photos.app.goo.gl/xGfWMD2TqpR5mhzV6" target="_blank" rel="noopener noreferrer">{t('school_album')}</a>
+              </div>
+            </div>
+            <div class="valsesia-photos">
+              {picture('valsesia-1', t('school_photo_1'))}
+              {picture('valsesia-2', t('school_photo_2'))}
+              {picture('valsesia-3', t('school_photo_3'))}
+            </div>
           </div>
         </section>
         <section id="nosotros" class="wrap section">

@@ -35,7 +35,7 @@ p + p { margin-top: .75rem; }
 .header { position: sticky; top: 0; z-index: 10; background: white; border-bottom: 1px solid #e0e5ed; }
 .header-inner { width: min(100% - 1.5rem, 90rem); margin-inline: auto; min-height: var(--header); position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .brand { display: inline-flex; gap: .55rem; align-items: center; text-decoration: none; margin-right: auto; font-size: .76rem; font-weight: 750; line-height: 1.15; }
-.brand img { width: 3rem; height: auto; border-radius: .2rem; background: var(--cream); }
+.brand img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; background: var(--cream); }
 .menu-toggle, .languages summary { background: transparent; border: 1px solid #ccc4b0; border-radius: .25rem; color: var(--ink); cursor: pointer; padding: .45rem .55rem; font: 650 .85rem/1.25 system-ui; min-height: 2.65rem; }
 .languages { position: relative; }
 .languages summary { display: flex; align-items: center; list-style: none; gap: .35rem; }
@@ -215,4 +215,14 @@ a.header-icon:hover { background: #f1e6ce; }
   .header-inner { width: calc(100% - 1rem); }
   .brand > span { display: none; }
   .header-phone { font-size: .79rem; padding-inline: .35rem; }
+}
+
+.valsesia { background: #eef4f1; }
+.valsesia-copy { max-width: 53rem; }
+.valsesia-copy .buttons { align-items: center; }
+.valsesia-copy .text-link { margin: 0; }
+.valsesia-photos { display: grid; gap: .75rem; margin-top: 2rem; }
+.valsesia-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .25rem; }
+@media (min-width: 42rem) {
+  .valsesia-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
