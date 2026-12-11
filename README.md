@@ -53,4 +53,4 @@ Con una primera expedición bien explicada ya hay un enlace que compartir. Cuand
 
 Los cuatro formularios están configurados para Web3Forms con la clave pública facilitada por el titular. Envían nombre, correo, actividad y mensaje; muestran confirmación localizada únicamente tras el éxito de la API. Tras desplegar, realizar una consulta de prueba y confirmar recepción en wetexpeditions@gmail.com. Validar los datos legales del titular y los plazos de conservación.
 
-El programa original italiano de Valsesia está en dossiers/valsesia-kayak-technique-it.pdf; la información web traducida se mantiene en school.py.
+El programa de Valsesia está disponible en castellano, inglés, italiano (original) y francés en dossiers/valsesia-kayak-technique-{idioma}.pdf. La información web traducida se mantiene en school.py.

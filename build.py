@@ -185,7 +185,7 @@ def render(locale, index, page, target):
                 {picture('gallery/school-kayaks', escape(school['photos'][5]))}
                 <div><h3>{st('week')}</h3><p class="price">800 €</p><p>{st('week_text')}</p><ul>{includes}</ul><a class="button primary" href="#contacto">{t('hero_contact')}</a></div>
               </article>
-              <div class="programme-download"><a class="button primary" href="{base}dossiers/valsesia-kayak-technique-it.pdf" hreflang="it" target="_blank" rel="noopener noreferrer">{st('pdf')}</a><p>{st('pending')}</p></div>
+              <div class="programme-download"><a class="button primary" href="{base}dossiers/valsesia-kayak-technique-{locale}.pdf" hreflang="{locale}" target="_blank" rel="noopener noreferrer">{st('pdf')}</a></div>
             </div>
           </div>
         </section>
