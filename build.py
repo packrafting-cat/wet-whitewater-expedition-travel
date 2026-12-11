@@ -99,8 +99,8 @@ def render(locale, index, page, target):
         <section class="wrap section partner-grid">{''.join(cards)}</section>'''
         title, description = t('partners_title'), t('partners_text')
     elif page == 'galeria.html':
-        photos = ('group', 'rapids', 'camp', 'himalaya', *EXPEDITION_PHOTOS)
-        captions = [*items('photos'), *items('expedition_photos')]
+        photos = ('hero', 'gallery/aerial-kayaks-cliff', 'group', 'rapids', 'camp', 'himalaya', *EXPEDITION_PHOTOS)
+        captions = [*items('aerial_photos'), *items('photos'), *items('expedition_photos')]
         gallery = ''.join(
             f'<figure><a href="{base}assets/{name}.webp">{picture(name, caption)}</a>'
             f'<figcaption>{caption}</figcaption></figure>'
@@ -181,7 +181,7 @@ def render(locale, index, page, target):
         </section>
         <section id="galeria" class="wrap section gallery-preview">
           <a class="gallery-cover" href="{base}{page_path(locale, 'galeria.html')}">
-            {picture('group', '')}<div><h2>{t('gallery')}</h2><span class="button primary">{t('open_gallery')}</span></div>
+            {picture('gallery/aerial-kayaks-cliff', '')}<div><h2>{t('gallery')}</h2><span class="button primary">{t('open_gallery')}</span></div>
           </a>
         </section>
         <section id="blog" class="blog section"><div class="wrap"><h2>{t('blog_title')}</h2><div class="stories">{stories}</div></div></section>
@@ -208,7 +208,7 @@ def render(locale, index, page, target):
 {alternate}
 {'<meta name="robots" content="noindex">' if page in LEGAL_PAGES else ''}
 <link rel="icon" href="{base}assets/logo.webp" type="image/webp">
-{f'<link rel="preload" as="image" href="{base}assets/hero.webp">' if page == 'index.html' else ''}
+{f'<link rel="preload" as="image" href="{base}assets/hero.webp" media="(width < 52rem)"><link rel="preload" as="image" href="{base}assets/hero-desktop.webp" media="(min-width: 52rem)">' if page == 'index.html' else ''}
 <link rel="stylesheet" href="{base}assets/site.css">
 <script src="{base}assets/site.js" defer></script>
 </head>
