@@ -142,8 +142,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     align-items: center;
     padding-block: 4rem;
     background-image: linear-gradient(90deg, transparent 44%, #17463bd9 52%, #123c33f2 68%, #10372ff7 100%), url('hero-desktop.webp');
-    background-size: cover, cover;
-    background-position: center, center 45%;
+    background-size: cover, auto max(100%, 45vw);
+    background-position: center, left top;
   }
   .hero-inner { width: min(100% - 5rem, 95rem); padding-left: 43%; }
   .hero h1 { font-size: clamp(3rem, 5.9vw, 7rem); }
