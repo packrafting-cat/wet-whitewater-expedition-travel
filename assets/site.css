@@ -252,3 +252,19 @@ a.header-icon:hover { background: #f1e6ce; }
 @media (min-width: 42rem) {
   .valsesia-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Valsesia course catalogue and international programme */
+.programme { margin-top: 3rem; }
+.programme > h3 { margin-top: 2rem; }
+.programme-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: 1rem 0 2rem; }
+.programme-card { background: #fff; border: 1px solid #cddbdc; padding: clamp(1rem, 2.5vw, 1.6rem); border-radius: .5rem; color: var(--ink); }
+.programme-card h4 { margin: 0 0 .6rem; font-size: 1.15rem; }
+.programme-card p { margin: .4rem 0; }
+.programme-card .price { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; font-weight: 800; color: var(--link); }
+.week-course { display: grid; gap: 1.5rem; align-items: center; }
+.week-course img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .25rem; }
+.programme-download { margin: 1.5rem 0; }
+.programme-download p:empty { display: none; }
+.international { padding-top: 2rem; border-top: 1px solid #cddbdc; }
+.international .valsesia-photos img { aspect-ratio: 4 / 3; }
+@media (min-width: 52rem) { .week-course { grid-template-columns: 1fr 1fr; } }

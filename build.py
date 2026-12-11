@@ -8,6 +8,7 @@ from contact import (
     LEGAL_PAGES, PHONE, TEL, WHATSAPP, contact_form, header_contacts, icon,
 )
 from content import COPY, EXPEDITION_PHOTOS, LANGUAGES
+from school import SCHOOL, PHOTOS
 
 ROOT = Path(__file__).resolve().parent
 BRAND = 'Whitewater Expedition Travel'
@@ -33,6 +34,10 @@ def render(locale, index, page, target):
 
     def items(key):
         return t(key).split('|')
+
+    school = SCHOOL[locale]
+    def st(key):
+        return escape(school[key])
 
     base = '../' * (len(Path(target).parts) - 1)
     section_home = '' if page == 'index.html' else base + page_path(locale, 'index.html')
@@ -106,10 +111,15 @@ def render(locale, index, page, target):
             f'<figcaption>{caption}</figcaption></figure>'
             for name, caption in zip(photos, captions, strict=True)
         )
+        school_gallery = ''.join(
+            f'<figure><a href="{base}assets/{name}.webp">{picture(name, escape(caption))}</a><figcaption>{escape(caption)}</figcaption></figure>'
+            for name, caption in zip((*(f'gallery/{photo}' for photo in PHOTOS), 'valsesia-1', 'valsesia-2', 'valsesia-3'), (*school['photos'], t('school_photo_1'), t('school_photo_2'), t('school_photo_3')), strict=True)
+        )
         main = f'''
         <section class="gallery-page section">
           <div class="wrap"><p class="eyebrow">{t('india_label')}</p><h1>{t('gallery')}</h1></div>
           <div class="gallery">{gallery}</div>
+          <div class="wrap section"><h2>{st("gallery")}</h2></div><div class="gallery">{school_gallery}</div>
         </section>'''
         title, description = t('gallery'), t('india_intro')
     else:
@@ -123,6 +133,10 @@ def render(locale, index, page, target):
             f'<article><p class="eyebrow">{source}</p><h3><a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a></h3><p>{t("read_story")}</p></article>'
             for source, url, title in zip(('Packrafting.cat', 'Rafting Ésera'), (CHRONICLE, ESERA), items('stories'), strict=True)
         )
+        clinics = ''.join(f'<article class="programme-card"><h4>{escape(name)}</h4><p class="price">{price} €</p></article>' for name, price in zip(school['clinic_names'], (85,160,250), strict=True))
+        topics = ''.join(f'<article class="programme-card"><h4>{escape(name)}</h4><p>{escape(desc)}</p></article>' for name, desc in school['topics'])
+        includes = ''.join(f'<li>{escape(item)}</li>' for item in school['includes'])
+        trips = ''.join(f'<article class="programme-card"><h3>{escape(name)}</h3><p><strong>{escape(season)}</strong></p><p>{escape(level)}</p><a class="text-link" href="#contacto">{t("hero_contact")}</a></article>' for name, season, level in school['trips'])
         main = f'''
         <section class="hero">
           <div class="wrap hero-inner">
@@ -159,9 +173,19 @@ def render(locale, index, page, target):
               </div>
             </div>
             <div class="valsesia-photos">
-              {picture('valsesia-1', t('school_photo_1'))}
-              {picture('valsesia-2', t('school_photo_2'))}
-              {picture('valsesia-3', t('school_photo_3'))}
+              {picture('gallery/school-aerial', escape(school['photos'][1]))}
+              {picture('gallery/school-rapid', escape(school['photos'][2]))}
+              {picture('gallery/school-training', escape(school['photos'][6]))}
+            </div>
+            <div class="programme">
+              <h3>{st('clinics')}</h3><div class="programme-grid">{clinics}</div>
+              <h3>{st('where')}</h3><p>{st('details')}</p>
+              <h3>{st('goals')}</h3><div class="programme-grid">{topics}</div>
+              <article class="week-course programme-card">
+                {picture('gallery/school-kayaks', escape(school['photos'][5]))}
+                <div><h3>{st('week')}</h3><p class="price">800 €</p><p>{st('week_text')}</p><ul>{includes}</ul><a class="button primary" href="#contacto">{t('hero_contact')}</a></div>
+              </article>
+              <div class="programme-download"><a class="button primary" href="{base}dossiers/valsesia-kayak-technique-it.pdf" hreflang="it" target="_blank" rel="noopener noreferrer">{st('pdf')}</a><p>{st('pending')}</p></div>
             </div>
           </div>
         </section>
@@ -178,6 +202,10 @@ def render(locale, index, page, target):
           <div class="wrap split"><div><p class="eyebrow">{t('india_label')} · 2026</p><h2>{t('exp_title')}</h2>
             <p class="lead">{t('exp_text')}</p><a class="text-link" href="{CHRONICLE}" target="_blank" rel="noopener noreferrer">{t('read_story')}</a></div>
             {picture('confluence', 'Devprayag')}</div>
+          <div class="wrap programme international"><h2>{st('travel')}</h2><p>{st('travel_intro')}</p>
+            <div class="programme-grid trips-grid">{trips}</div><p>{st('travel_note')}</p>
+            <div class="valsesia-photos">{picture('gallery/trip-sunset', escape(school['photos'][7]))}{picture('gallery/trip-logistics', escape(school['photos'][8]))}{picture('gallery/trip-whitewater', escape(school['photos'][9]))}</div>
+          </div>
         </section>
         <section id="galeria" class="wrap section gallery-preview">
           <a class="gallery-cover" href="{base}{page_path(locale, 'galeria.html')}">
@@ -232,7 +260,7 @@ def render(locale, index, page, target):
   <div><h2>{t('find_us')}</h2>
     <p class="footer-example">{t('address_example')}</p>
     <p>{EXAMPLE_ADDRESS}</p>
-    <ul><li><a href="{TEL}" target="_blank" rel="noopener noreferrer">{PHONE}</a></li><li><a href="{section_home}#contacto">{items('nav')[-1]}</a></li></ul>
+    <ul><li><a href="mailto:{email}">{email}</a></li><li><a href="{TEL}" target="_blank" rel="noopener noreferrer">{PHONE}</a></li><li><a href="{section_home}#contacto">{items('nav')[-1]}</a></li></ul>
   </div>
 </div></footer>
 <a class="whatsapp-float" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="{t('contact_button')}">
@@ -253,7 +281,7 @@ def build():
             for path in destinations:
                 output = ROOT / path
                 output.parent.mkdir(parents=True, exist_ok=True)
-                output.write_text(render(locale, index, page, path), encoding='utf-8')
+                output.write_text('\n'.join(line.rstrip() for line in render(locale, index, page, path).splitlines()) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

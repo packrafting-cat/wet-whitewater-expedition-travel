@@ -8,7 +8,7 @@ Usa **WET · Whitewater Expedition Travel** como nombre de referencia en la web,
 
 ## 2. Crea un correo para el proyecto
 
-Un Gmail dedicado a WET es una opción sencilla para empezar. Si prefieres una dirección con tu propio dominio, podemos valorar un servicio como Google Workspace. Elige el buzón que quieras usar para responder a consultas y activa la verificación en dos pasos.
+El correo público confirmado de WET es **wetexpeditions@gmail.com**. Si prefieres una dirección con tu propio dominio, podemos valorar un servicio como Google Workspace. Elige el buzón que quieras usar para responder a consultas y activa la verificación en dos pasos.
 
 ## 3. Revisa la web de pruebas
 
@@ -48,3 +48,9 @@ Con una primera expedición bien explicada ya hay un enlace que compartir. Cuand
 2. Elige el correo y el perfil de Instagram que quieres usar. Confirma el número de WhatsApp para las consultas.
 3. Revisa el programa de la India y confirma qué datos podemos publicar sobre la próxima salida.
 4. Revisa tu presentación y pásame la foto y el texto de Matilde, junto con los créditos de las imágenes que quieras usar.
+
+## Activación del formulario de contacto
+
+Los cuatro formularios están configurados para Web3Forms con la clave pública facilitada por el titular. Envían nombre, correo, actividad y mensaje; muestran confirmación localizada únicamente tras el éxito de la API. Tras desplegar, realizar una consulta de prueba y confirmar recepción en wetexpeditions@gmail.com. Validar los datos legales del titular y los plazos de conservación.
+
+El programa original italiano de Valsesia está en dossiers/valsesia-kayak-technique-it.pdf; la información web traducida se mantiene en school.py.

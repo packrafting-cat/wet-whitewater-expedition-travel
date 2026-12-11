@@ -4,11 +4,11 @@ from html import escape
 PHONE = '+39 339 702 33 64'
 TEL = 'tel:+393397023364'
 WHATSAPP = 'https://wa.me/393397023364'
-EMAIL = ''  # Chris's confirmed public address.
+EMAIL = 'wetexpeditions@gmail.com'  # Confirmed public address.
 INSTAGRAM = ''
 YOUTUBE = ''
-WEB3FORMS_KEY = ''  # Web3Forms public access key, not an email password.
-EXAMPLE_EMAIL = 'chris@wet.example'
+WEB3FORMS_KEY = '94e3a2cd-61ed-44ff-b62a-8f4305f615d2'  # Web3Forms public access key, not an email password.
+EXAMPLE_EMAIL = EMAIL
 EXAMPLE_ADDRESS = 'Via del Fiume 8 · 00000 Valle del Fiume, Italia'
 LEGAL_PAGES = ('privacy.html', 'cookies.html', 'legal-notice.html')
 
@@ -45,11 +45,11 @@ def header_contacts(t, contact_href, base):
 
 def contact_form(t, privacy_href):
     enabled = bool(WEB3FORMS_KEY)
-    setup = ' action="https://api.web3forms.com/submit" method="post"' if enabled else ''
+    setup = ' action="https://api.web3forms.com/submit" method="post" data-mode="web3forms"' if enabled else f' action="mailto:{EMAIL}" method="post" enctype="text/plain" data-mode="email"'
     key = f'<input type="hidden" name="access_key" value="{escape(WEB3FORMS_KEY, quote=True)}">' if enabled else ''
-    state = '' if enabled else ' disabled'
-    note = '' if enabled else f'<p class="form-note" id="form-status">{t("form_pending")}</p>'
-    described = '' if enabled else ' aria-describedby="form-status"'
+    state = ''
+    note = f'<p class="form-note" id="form-status" role="status" aria-live="polite" data-sending="{t("form_sending")}" data-success="{t("form_success")}" data-error="{t("form_error")}"></p>' if enabled else f'<p class="form-note" id="form-status">{t("form_pending")}</p>'
+    described = ' aria-describedby="form-status"'
     return f'''<form class="contact-form"{setup}{described}>
       {note}{key}
       <fieldset{state}>
@@ -58,12 +58,20 @@ def contact_form(t, privacy_href):
         <label>{t('activity')}<select name="activity" required>
           <option value="">{t('choose')}</option>
           <option value="Mama Ganga River Trip">Mama Ganga River Trip</option>
+          <option value="Valsesia kayak clinic">Valsesia · {t("clinic")}</option>
+          <option value="One week kayaking">{t("week_course")}</option>
+          <option value="Galicia and Portugal">{t("galicia")}</option>
+          <option value="Peru — Marañón">{t("peru")}</option>
+          <option value="Norway">{t("norway")}</option>
           <option value="Other">{t('other')}</option>
         </select></label>
         <label>{t('message')}<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
-        <input type="hidden" name="subject" value="WET — New expedition enquiry">
+        <input type="hidden" name="subject" value="WET — Website enquiry">
+        <input type="hidden" name="from_name" value="WET · Whitewater Expedition Travel">
+        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+        {'<input type="checkbox" name="botcheck" hidden tabindex="-1">' if enabled else ''}
         <p>{t('data_note')} <a href="{privacy_href}">{t('privacy')}</a></p>
-        <button class="button" type="submit">{t('send')}</button>
+        <button class="button" type="submit">{t('send') if enabled else t('open_email')}</button>
       </fieldset>
     </form>'''
 
@@ -85,17 +93,26 @@ CONTACT_COPY = {
     'other': ('Otra consulta', 'Other enquiry', 'Altra richiesta', 'Autre demande'),
     'message': ('Mensaje', 'Message', 'Messaggio', 'Message'),
     'send': ('Enviar consulta', 'Send enquiry', 'Invia richiesta', 'Envoyer la demande'),
-    'data_note': ('Los datos del formulario se usarán para responder a tu consulta.', 'Form details will be used to reply to your enquiry.', 'I dati del modulo serviranno a rispondere alla tua richiesta.', 'Les données du formulaire serviront à répondre à votre demande.'),
-    'form_pending': ('El envío se activará cuando esté configurado el correo de Chris. Mientras tanto, puedes llamarle o escribirle por WhatsApp.', 'The form will open once Chris’s inbox is configured. In the meantime, you can call or message him on WhatsApp.', 'Il modulo sarà attivo dopo la configurazione della casella di Chris. Nel frattempo puoi chiamarlo o scrivergli su WhatsApp.', 'Le formulaire sera activé une fois la boîte mail de Chris configurée. En attendant, vous pouvez l’appeler ou lui écrire sur WhatsApp.'),
+    'data_note': ('Los datos se enviarán mediante Web3Forms a wetexpeditions@gmail.com para responder a tu consulta.', 'Your details will be sent through Web3Forms to wetexpeditions@gmail.com to reply to your enquiry.', 'I dati verranno inviati tramite Web3Forms a wetexpeditions@gmail.com per rispondere alla tua richiesta.', 'Vos données seront envoyées via Web3Forms à wetexpeditions@gmail.com pour répondre à votre demande.'),
+    'form_sending': ('Enviando consulta…', 'Sending enquiry…', 'Invio in corso…', 'Envoi en cours…'),
+    'form_success': ('¡Gracias! Hemos recibido tu consulta.', 'Thank you! Your enquiry has been submitted.', 'Grazie! La tua richiesta è stata inviata.', 'Merci ! Votre demande a été envoyée.'),
+    'form_error': ('No se ha podido confirmar el envío. Inténtalo de nuevo o escríbenos por correo o WhatsApp.', 'Delivery could not be confirmed. Try again or contact us by email or WhatsApp.', 'Non è stato possibile confermare l’invio. Riprova o contattaci via email o WhatsApp.', 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous par e-mail ou WhatsApp.'),
+    'form_pending': ('Mientras activamos el envío directo, el formulario abre tu aplicación de correo con la consulta preparada. Pulsa enviar allí.', 'Until direct delivery is activated, the form opens your email app with the enquiry ready. Send it there.', 'In attesa dell’invio diretto, il modulo apre la tua app email con il messaggio pronto. Invialo da lì.', 'En attendant l’envoi direct, le formulaire ouvre votre application e-mail avec le message préparé. Envoyez-le depuis celle-ci.'),
+    'open_email': ('Preparar correo', 'Prepare email', 'Prepara email', 'Préparer le courriel'),
+    'clinic': ('Curso de kayak', 'Kayak clinic', 'Corso kayak', 'Stage de kayak'),
+    'week_course': ('Semana de kayak', 'One week kayaking', 'Settimana di kayak', 'Semaine de kayak'),
+    'galicia': ('Galicia y Portugal', 'Galicia and Portugal', 'Galizia e Portogallo', 'Galice et Portugal'),
+    'peru': ('Perú · Marañón', 'Peru · Marañón', 'Perù · Marañón', 'Pérou · Marañón'),
+    'norway': ('Noruega', 'Norway', 'Norvegia', 'Norvège'),
     'legal_draft': ('Información provisional. Datos del titular y textos pendientes de validación.', 'Draft information. Operator details and wording are pending review.', 'Informazioni provvisorie. Dati del titolare e testi da verificare.', 'Informations provisoires. Identité de l’éditeur et textes à valider.'),
 }
 
 LEGAL_COPY = {
     'privacy.html': (
-        ('Consultas por WhatsApp', 'Si nos escribes, usaremos tus datos de contacto y tu mensaje para gestionar la consulta. WhatsApp aplica su propia política de privacidad.', 'Formulario web', 'Antes de habilitar el envío se identificarán el responsable del tratamiento, el proveedor, la base jurídica, los plazos de conservación y el canal para ejercer derechos.'),
-        ('WhatsApp enquiries', 'If you message us, we use your contact details and message to handle the enquiry. WhatsApp has its own privacy policy.', 'Web form', 'Before submissions are enabled, this page will identify the controller, the provider, the legal basis, retention periods and how to exercise your rights.'),
-        ('Richieste via WhatsApp', 'Se ci scrivi, usiamo i recapiti e il messaggio per gestire la richiesta. WhatsApp applica la propria informativa sulla privacy.', 'Modulo web', 'Prima dell’attivazione saranno indicati il titolare del trattamento, il fornitore, la base giuridica, i tempi di conservazione e il canale per esercitare i diritti.'),
-        ('Demandes par WhatsApp', 'Si vous nous écrivez, nous utilisons vos coordonnées et votre message pour traiter la demande. WhatsApp applique sa propre politique de confidentialité.', 'Formulaire web', 'Avant son activation, cette page précisera le responsable du traitement, le prestataire, la base juridique, les durées de conservation et le moyen d’exercer vos droits.'),
+        ('Consultas por WhatsApp', 'Si nos escribes, usaremos tus datos de contacto y tu mensaje para gestionar la consulta. WhatsApp aplica su propia política de privacidad.', 'Formulario web', 'El formulario utiliza Web3Forms para enviar nombre, correo, actividad y mensaje a wetexpeditions@gmail.com. Para consultas de privacidad, escribe a ese correo. La identidad jurídica del titular y los plazos de conservación están pendientes de validación.'),
+        ('WhatsApp enquiries', 'If you message us, we use your contact details and message to handle the enquiry. WhatsApp has its own privacy policy.', 'Web form', 'The form uses Web3Forms to forward your name, email, activity and message to wetexpeditions@gmail.com. Contact that address for privacy enquiries. The operator’s legal identity and retention periods remain to be validated.'),
+        ('Richieste via WhatsApp', 'Se ci scrivi, usiamo i recapiti e il messaggio per gestire la richiesta. WhatsApp applica la propria informativa sulla privacy.', 'Modulo web', 'Il modulo usa Web3Forms per inviare nome, email, attività e messaggio a wetexpeditions@gmail.com. Per richieste sulla privacy scrivi a tale indirizzo. Identità giuridica del titolare e tempi di conservazione da verificare.'),
+        ('Demandes par WhatsApp', 'Si vous nous écrivez, nous utilisons vos coordonnées et votre message pour traiter la demande. WhatsApp applique sa propre politique de confidentialité.', 'Formulaire web', 'Le formulaire utilise Web3Forms pour transmettre nom, e-mail, activité et message à wetexpeditions@gmail.com. Pour les questions de confidentialité, écrivez à cette adresse. L’identité juridique de l’éditeur et les durées de conservation restent à valider.'),
     ),
     'cookies.html': (
         ('Uso en la web', 'El código de WET no instala cookies de analítica ni de publicidad. El inventario de cookies del alojamiento está pendiente de revisión.', 'Enlaces externos', 'Sitios como WhatsApp, Instagram o YouTube pueden aplicar sus propias políticas al abrirlos.'),
