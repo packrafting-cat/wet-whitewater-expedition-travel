@@ -58,9 +58,9 @@ nav a, .languages a { text-decoration: none; padding: .55rem .65rem; font-size: 
   display: grid;
   align-items: end;
   padding-block: clamp(16rem, 40svh, 22rem) 4rem;
-  background-image: linear-gradient(0deg, #123c33 4%, #123c3300 35%), url('hero.webp');
-  background-size: 100% 22rem, auto 22rem;
-  background-position: top center, left top;
+  background-image: linear-gradient(180deg, #123c3300 14rem, #123c33 22rem), url('hero.webp');
+  background-size: 100% 100%, auto max(22rem, 75vw);
+  background-position: top center, center top;
   background-color: #123c33;
 }
 .hero h1, .partner-hero h1 { font-size: clamp(2.85rem, 10.5vw, 7rem); line-height: .96; }
@@ -142,8 +142,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     align-items: center;
     padding-block: 4rem;
     background-image: linear-gradient(90deg, transparent 44%, #17463bd9 52%, #123c33f2 68%, #10372ff7 100%), url('hero.webp');
-    background-size: cover, auto max(100%, 62vw);
-    background-position: center, right center;
+    background-size: cover, cover;
+    background-position: center, center 45%;
   }
   .hero-inner { width: min(100% - 5rem, 95rem); padding-left: 43%; }
   .hero h1 { font-size: clamp(3rem, 5.9vw, 7rem); }
