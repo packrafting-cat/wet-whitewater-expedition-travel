@@ -48,7 +48,12 @@ def contact_form(t, privacy_href):
     setup = ' action="https://api.web3forms.com/submit" method="post" data-mode="web3forms"' if enabled else f' action="mailto:{EMAIL}" method="post" enctype="text/plain" data-mode="email"'
     key = f'<input type="hidden" name="access_key" value="{escape(WEB3FORMS_KEY, quote=True)}">' if enabled else ''
     state = ''
-    note = f'<p class="form-note" id="form-status" role="status" aria-live="polite" data-sending="{t("form_sending")}" data-success="{t("form_success")}" data-error="{t("form_error")}"></p>' if enabled else f'<p class="form-note" id="form-status">{t("form_pending")}</p>'
+    note = '' if enabled else f'<p class="form-note" id="form-status">{t("form_pending")}</p>'
+    feedback = f'''<div class="submission-feedback">
+      <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"
+           data-sending="{t("form_sending")}" data-success="{t("form_success")}" data-error="{t("form_error")}"></div>
+      <button type="button" class="button new-enquiry" hidden>{t("form_new")}</button>
+    </div>''' if enabled else ''
     described = ' aria-describedby="form-status"'
     return f'''<form class="contact-form"{setup}{described}>
       {note}{key}
@@ -71,8 +76,9 @@ def contact_form(t, privacy_href):
         <input type="hidden" name="redirect" value="https://web3forms.com/success">
         {'<input type="checkbox" name="botcheck" hidden tabindex="-1">' if enabled else ''}
         <p>{t('data_note')} <a href="{privacy_href}">{t('privacy')}</a></p>
-        <button class="button" type="submit">{t('send') if enabled else t('open_email')}</button>
+        <button class="button" type="submit" data-idle="{t('send')}" data-sending="{t('form_sending')}" data-sent="{t('form_sent')}"><span class="submit-label">{t('send') if enabled else t('open_email')}</span></button>
       </fieldset>
+      {feedback}
     </form>'''
 
 
@@ -94,6 +100,8 @@ CONTACT_COPY = {
     'message': ('Mensaje', 'Message', 'Messaggio', 'Message'),
     'send': ('Enviar consulta', 'Send enquiry', 'Invia richiesta', 'Envoyer la demande'),
     'data_note': ('Los datos se enviarán mediante Web3Forms a wetexpeditions@gmail.com para responder a tu consulta.', 'Your details will be sent through Web3Forms to wetexpeditions@gmail.com to reply to your enquiry.', 'I dati verranno inviati tramite Web3Forms a wetexpeditions@gmail.com per rispondere alla tua richiesta.', 'Vos données seront envoyées via Web3Forms à wetexpeditions@gmail.com pour répondre à votre demande.'),
+    'form_sent': ('Consulta enviada', 'Enquiry sent', 'Richiesta inviata', 'Demande envoyée'),
+    'form_new': ('Enviar otra consulta', 'Send another enquiry', 'Invia un’altra richiesta', 'Envoyer une autre demande'),
     'form_sending': ('Enviando consulta…', 'Sending enquiry…', 'Invio in corso…', 'Envoi en cours…'),
     'form_success': ('¡Gracias! Hemos recibido tu consulta.', 'Thank you! Your enquiry has been submitted.', 'Grazie! La tua richiesta è stata inviata.', 'Merci ! Votre demande a été envoyée.'),
     'form_error': ('No se ha podido confirmar el envío. Inténtalo de nuevo o escríbenos por correo o WhatsApp.', 'Delivery could not be confirmed. Try again or contact us by email or WhatsApp.', 'Non è stato possibile confermare l’invio. Riprova o contattaci via email o WhatsApp.', 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous par e-mail ou WhatsApp.'),

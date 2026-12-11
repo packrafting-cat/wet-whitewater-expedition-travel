@@ -53,32 +53,56 @@ if (contactForm) {
   });
 }
 
-// Direct submission: preserve fields on error; clear only after provider success.
+// Direct submission: lock immediately, preserve data on error, and require
+// an explicit new enquiry after successful delivery.
 const directForm = document.querySelector('.contact-form[data-mode="web3forms"]');
 if (directForm) {
   const status = directForm.querySelector('#form-status');
   const submit = directForm.querySelector('button[type="submit"]');
+  const label = submit.querySelector('.submit-label');
+  const fields = directForm.querySelector('fieldset');
+  const newEnquiry = directForm.querySelector('.new-enquiry');
+  let state = 'idle';
+
+  function setState(next) {
+    state = next;
+    directForm.dataset.state = next;
+    directForm.setAttribute('aria-busy', String(next === 'sending'));
+    fields.disabled = next === 'sending' || next === 'success';
+    submit.disabled = fields.disabled;
+    label.textContent = next === 'sending' ? submit.dataset.sending :
+      next === 'success' ? submit.dataset.sent : submit.dataset.idle;
+    status.textContent = next === 'idle' ? '' : status.dataset[next];
+    newEnquiry.hidden = next !== 'success';
+  }
+
+  newEnquiry.addEventListener('click', () => {
+    directForm.reset();
+    setState('idle');
+    directForm.querySelector('[name="name"]').focus();
+  });
+
   directForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (submit.disabled || !directForm.reportValidity()) return;
-    submit.disabled = true;
-    status.textContent = status.dataset.sending;
+    if (state === 'sending' || state === 'success' || !directForm.reportValidity()) return;
+    const data = new FormData(directForm);
+    setState('sending');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(directForm.action, {
-        method: 'POST', body: new FormData(directForm),
+        method: 'POST', body: data,
         headers: { Accept: 'application/json' }, signal: controller.signal
       });
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
-      directForm.reset();
-      status.textContent = status.dataset.success;
+      setState('success');
     } catch {
-      status.textContent = status.dataset.error;
+      setState('error');
     } finally {
       clearTimeout(timer);
-      submit.disabled = false;
+      status.focus({preventScroll:true});
+      status.scrollIntoView({block:'nearest', behavior:'auto'});
     }
   });
 }

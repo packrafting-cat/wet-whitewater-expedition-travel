@@ -116,7 +116,7 @@
               </ul>
             </div>
             <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-mode="web3forms" aria-describedby="form-status">
-      <p class="form-note" id="form-status" role="status" aria-live="polite" data-sending="Invio in corso…" data-success="Grazie! La tua richiesta è stata inviata." data-error="Non è stato possibile confermare l’invio. Riprova o contattaci via email o WhatsApp."></p><input type="hidden" name="access_key" value="94e3a2cd-61ed-44ff-b62a-8f4305f615d2">
+      <input type="hidden" name="access_key" value="94e3a2cd-61ed-44ff-b62a-8f4305f615d2">
       <fieldset>
         <label>Nome<input name="name" autocomplete="name" maxlength="120" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
@@ -136,8 +136,13 @@
         <input type="hidden" name="redirect" value="https://web3forms.com/success">
         <input type="checkbox" name="botcheck" hidden tabindex="-1">
         <p>I dati verranno inviati tramite Web3Forms a wetexpeditions@gmail.com per rispondere alla tua richiesta. <a href="../it/legal/privacy.html">Informativa sulla privacy</a></p>
-        <button class="button" type="submit">Invia richiesta</button>
+        <button class="button" type="submit" data-idle="Invia richiesta" data-sending="Invio in corso…" data-sent="Richiesta inviata"><span class="submit-label">Invia richiesta</span></button>
       </fieldset>
+      <div class="submission-feedback">
+      <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"
+           data-sending="Invio in corso…" data-success="Grazie! La tua richiesta è stata inviata." data-error="Non è stato possibile confermare l’invio. Riprova o contattaci via email o WhatsApp."></div>
+      <button type="button" class="button new-enquiry" hidden>Invia un’altra richiesta</button>
+    </div>
     </form>
           </div>
         </section></main>

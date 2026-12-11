@@ -116,7 +116,7 @@
               </ul>
             </div>
             <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-mode="web3forms" aria-describedby="form-status">
-      <p class="form-note" id="form-status" role="status" aria-live="polite" data-sending="Sending enquiry…" data-success="Thank you! Your enquiry has been submitted." data-error="Delivery could not be confirmed. Try again or contact us by email or WhatsApp."></p><input type="hidden" name="access_key" value="94e3a2cd-61ed-44ff-b62a-8f4305f615d2">
+      <input type="hidden" name="access_key" value="94e3a2cd-61ed-44ff-b62a-8f4305f615d2">
       <fieldset>
         <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
@@ -136,8 +136,13 @@
         <input type="hidden" name="redirect" value="https://web3forms.com/success">
         <input type="checkbox" name="botcheck" hidden tabindex="-1">
         <p>Your details will be sent through Web3Forms to wetexpeditions@gmail.com to reply to your enquiry. <a href="en/legal/privacy.html">Privacy policy</a></p>
-        <button class="button" type="submit">Send enquiry</button>
+        <button class="button" type="submit" data-idle="Send enquiry" data-sending="Sending enquiry…" data-sent="Enquiry sent"><span class="submit-label">Send enquiry</span></button>
       </fieldset>
+      <div class="submission-feedback">
+      <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"
+           data-sending="Sending enquiry…" data-success="Thank you! Your enquiry has been submitted." data-error="Delivery could not be confirmed. Try again or contact us by email or WhatsApp."></div>
+      <button type="button" class="button new-enquiry" hidden>Send another enquiry</button>
+    </div>
     </form>
           </div>
         </section></main>

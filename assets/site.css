@@ -268,3 +268,22 @@ a.header-icon:hover { background: #f1e6ce; }
 .international { padding-top: 2rem; border-top: 1px solid #cddbdc; }
 .international .valsesia-photos img { aspect-ratio: 4 / 3; }
 @media (min-width: 52rem) { .week-course { grid-template-columns: 1fr 1fr; } }
+
+/* Contact form: conspicuous, accessible feedback beside the submit button. */
+.submission-feedback { margin-top: .9rem; }
+.submission-feedback:has(.form-status:empty) { margin-top: 0; }
+.form-status:empty { display: none; }
+.form-status { display: flex; align-items: center; gap: .75rem; border: 2px solid; border-radius: .45rem; padding: 1rem; font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+.form-status::before { flex: 0 0 1.45rem; font-size: 1.4rem; line-height: 1; text-align: center; }
+.contact-form[data-state="sending"] .form-status { color: #153a59; background: #eef7ff; border-color: #4787ab; }
+.contact-form[data-state="sending"] .form-status::before { content: ''; width: 1.2rem; height: 1.2rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: form-spin .9s linear infinite; }
+.contact-form[data-state="sending"] button[type="submit"] { opacity: 1; background: #d4e0e8; color: #223b50; }
+.contact-form[data-state="success"] .form-status { background: #dcfce7; border-color: #26834b; color: #14532d; }
+.contact-form[data-state="success"] .form-status::before { content: '✓'; }
+.contact-form[data-state="success"] button[type="submit"] { background: #18713d; color: #fff; opacity: 1; }
+.contact-form[data-state="error"] .form-status { background: #fff2ef; border-color: #b94732; color: #84291a; }
+.contact-form[data-state="error"] .form-status::before { content: '!'; }
+.contact-form .new-enquiry { margin-top: .85rem; background: var(--ink); color: var(--cream); }
+.contact-form .new-enquiry[hidden] { display: none; }
+@keyframes form-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .form-status::before { animation: none !important; } }
