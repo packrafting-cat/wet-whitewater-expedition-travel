@@ -1,0 +1,2285 @@
+# Configuración de Pages CMS (https://pagescms.org) para editar los textos de la web.
+# Los textos están en content/*.yml; build.py genera el HTML (lo hace una GitHub Action al guardar).
+content:
+- name: settings
+  label: Contacto, precios y enlaces
+  type: file
+  path: content/settings.yml
+  fields:
+  - name: contacto
+    label: Contacto
+    type: object
+    fields:
+    - name: phone
+      label: Teléfono y WhatsApp
+      type: string
+      required: true
+      description: Con prefijo internacional, por ejemplo +39 339 702 33 64. Se usa también para el enlace de WhatsApp.
+    - name: email
+      label: Correo electrónico
+      type: string
+      required: true
+    - name: instagram
+      label: Instagram (URL)
+      type: string
+      description: Dirección completa del perfil, o vacío si aún no hay.
+    - name: youtube
+      label: YouTube (URL)
+      type: string
+      description: Dirección completa del canal, o vacío si aún no hay.
+    - name: address
+      label: Dirección (pie de página)
+      type: string
+      required: true
+  - name: precios
+    label: Precios (€)
+    type: object
+    fields:
+    - name: clinic_prices
+      label: Precios de los cursos de Valsesia
+      description: Clase suelta, curso de 2 días y curso de 3 días, en este orden.
+      type: number
+      list:
+        min: 3
+        max: 3
+      required: true
+    - name: week_price
+      label: Precio del curso de una semana
+      type: number
+      required: true
+  - name: enlaces
+    label: Enlaces
+    type: object
+    fields:
+    - name: valsesia_album
+      label: Álbum de fotos de Valsesia
+      type: string
+      required: true
+- name: textos-es
+  label: Textos · Español
+  type: file
+  path: content/es.yml
+  fields:
+  - name: general
+    label: General y menú
+    type: object
+    fields:
+    - name: nav
+      label: Menú principal
+      type: string
+      list:
+        min: 8
+        max: 8
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: menu
+      label: Texto del botón de menú (móvil)
+      type: string
+      required: true
+    - name: language
+      label: Selector de idioma
+      type: string
+      required: true
+    - name: skip
+      label: Enlace «saltar al contenido» (accesibilidad)
+      type: string
+      required: true
+    - name: home
+      label: Inicio
+      type: string
+      required: true
+  - name: portada
+    label: Portada
+    type: object
+    fields:
+    - name: hero1
+      label: Título, primera línea
+      type: string
+      required: true
+    - name: hero2
+      label: Título, segunda línea (cursiva)
+      type: string
+      required: true
+    - name: hero_text
+      label: Subtítulo
+      type: text
+      required: true
+    - name: hero_india
+      label: Botón de la India
+      type: string
+      required: true
+    - name: hero_contact
+      label: Botón de contacto
+      type: string
+      required: true
+    - name: hero_caption
+      label: Pie de la foto
+      type: string
+      required: true
+    - name: intro_title
+      label: Título de la introducción
+      type: string
+      required: true
+    - name: intro
+      label: Introducción
+      type: text
+      required: true
+  - name: india
+    label: Expedición a la India
+    type: object
+    fields:
+    - name: india_label
+      label: Etiqueta superior
+      type: string
+      required: true
+    - name: india_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: facts
+      label: Datos destacados
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: plan_title
+      label: Título del programa
+      type: string
+      required: true
+    - name: plan_note
+      label: Nota del programa
+      type: text
+      required: true
+    - name: dossier_link
+      label: Enlace al dossier PDF
+      type: string
+      required: true
+    - name: itinerary
+      label: Itinerario
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: day
+        label: Día
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: extra_title
+      label: Título del desplegable
+      type: string
+      required: true
+    - name: extra
+      label: Texto del desplegable
+      type: text
+      required: true
+    - name: map_caption
+      label: Pie del mapa
+      type: string
+      required: true
+  - name: valsesia
+    label: Escuela de Valsesia
+    type: object
+    fields:
+    - name: school_title
+      label: Título
+      type: string
+      required: true
+    - name: school_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: school_detail
+      label: Detalle
+      type: text
+      required: true
+    - name: school_cta
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: school_album
+      label: Enlace al álbum de fotos
+      type: string
+      required: true
+    - name: clinics
+      label: Título de los cursos
+      type: string
+      required: true
+    - name: clinic_names
+      label: Cursos (los precios están en «Contacto, precios y enlaces»)
+      type: string
+      list:
+        min: 3
+        max: 3
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: where
+      label: Título «dónde y cuándo»
+      type: string
+      required: true
+    - name: details
+      label: Dónde, cuándo y qué incluye
+      type: text
+      required: true
+    - name: goals
+      label: Título de los objetivos
+      type: string
+      required: true
+    - name: topics
+      label: Objetivos
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: week
+      label: Título del curso de una semana
+      type: string
+      required: true
+    - name: week_text
+      label: Descripción del curso de una semana
+      type: text
+      required: true
+    - name: includes
+      label: Qué incluye el curso de una semana
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: pdf
+      label: Botón del PDF
+      type: string
+      required: true
+    - name: school_photo_1
+      label: Pie de foto Valsesia 1
+      type: string
+      required: true
+    - name: school_photo_2
+      label: Pie de foto Valsesia 2
+      type: string
+      required: true
+    - name: school_photo_3
+      label: Pie de foto Valsesia 3
+      type: string
+      required: true
+  - name: nosotros
+    label: Quiénes somos
+    type: object
+    fields:
+    - name: about_title
+      label: Título
+      type: string
+      required: true
+    - name: christian
+      label: Presentación de Christian
+      type: text
+      required: true
+    - name: matilde_note
+      label: Nota del perfil de Matilde
+      type: string
+      required: true
+  - name: expediciones
+    label: Expediciones y viajes
+    type: object
+    fields:
+    - name: exp_title
+      label: Título
+      type: string
+      required: true
+    - name: exp_text
+      label: Texto de la expedición 2026
+      type: text
+      required: true
+    - name: read_story
+      label: Enlace «leer la crónica»
+      type: string
+      required: true
+    - name: travel
+      label: Título de viajes internacionales
+      type: string
+      required: true
+    - name: travel_intro
+      label: Presentación de los viajes
+      type: text
+      required: true
+    - name: trips
+      label: Viajes
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: name
+        label: Destino
+        type: string
+        required: true
+      - name: season
+        label: Temporada
+        type: string
+        required: true
+      - name: level
+        label: Nivel
+        type: string
+        required: true
+    - name: travel_note
+      label: Nota sobre los viajes
+      type: text
+      required: true
+  - name: galeria
+    label: Galería
+    type: object
+    fields:
+    - name: gallery
+      label: Título de la galería
+      type: string
+      required: true
+    - name: open_gallery
+      label: Botón «ver la galería»
+      type: string
+      required: true
+    - name: aerial_photos
+      label: Pies de las fotos aéreas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: photos
+      label: Pies de las fotos de la India
+      type: string
+      list:
+        min: 4
+        max: 4
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: expedition_photos
+      label: Pies de las fotos de la expedición
+      type: string
+      list:
+        min: 30
+        max: 30
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: school_gallery
+      label: Título de la galería de formación
+      type: string
+      required: true
+    - name: school_photos
+      label: Pies de las fotos de formación y viajes
+      type: string
+      list:
+        min: 10
+        max: 10
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: blog
+    label: Crónicas (blog)
+    type: object
+    fields:
+    - name: blog_title
+      label: Título
+      type: string
+      required: true
+    - name: stories
+      label: Títulos de las crónicas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: colaboradores
+    label: Colaboradores
+    type: object
+    fields:
+    - name: partners_title
+      label: Título
+      type: string
+      required: true
+    - name: partners_text
+      label: Presentación
+      type: string
+      required: true
+    - name: partners_desc
+      label: Descripciones (Packrafting.cat y Govin Kayak)
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: partner_example
+      label: Nombre del colaborador de ejemplo
+      type: string
+      required: true
+    - name: partner_visit
+      label: Enlace «visitar la web»
+      type: string
+      required: true
+  - name: contacto
+    label: Contacto
+    type: object
+    fields:
+    - name: contact_title
+      label: Título
+      type: string
+      required: true
+    - name: contact_text
+      label: Texto
+      type: string
+      required: true
+    - name: contact_button
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: call
+      label: Texto «llamar»
+      type: string
+      required: true
+    - name: email
+      label: Correo electrónico (etiqueta)
+      type: string
+      required: true
+    - name: email_example
+      label: Nota «correo de ejemplo»
+      type: string
+      required: true
+    - name: pending
+      label: Texto «pendiente»
+      type: string
+      required: true
+    - name: find_us
+      label: Título «encuéntranos» (pie)
+      type: string
+      required: true
+    - name: address_example
+      label: Nota «dirección de ejemplo»
+      type: string
+      required: true
+  - name: formulario
+    label: Formulario de contacto
+    type: object
+    fields:
+    - name: name
+      label: Campo nombre
+      type: string
+      required: true
+    - name: activity
+      label: Campo actividad
+      type: string
+      required: true
+    - name: choose
+      label: Opción «elige una actividad»
+      type: string
+      required: true
+    - name: clinic
+      label: Opción curso de kayak
+      type: string
+      required: true
+    - name: week_course
+      label: Opción semana de kayak
+      type: string
+      required: true
+    - name: galicia
+      label: Opción Galicia y Portugal
+      type: string
+      required: true
+    - name: peru
+      label: Opción Perú
+      type: string
+      required: true
+    - name: norway
+      label: Opción Noruega
+      type: string
+      required: true
+    - name: other
+      label: Opción otra consulta
+      type: string
+      required: true
+    - name: message
+      label: Campo mensaje
+      type: string
+      required: true
+    - name: data_note
+      label: Aviso de protección de datos
+      type: text
+      required: true
+    - name: send
+      label: Botón enviar
+      type: string
+      required: true
+    - name: form_sending
+      label: Mensaje «enviando»
+      type: string
+      required: true
+    - name: form_sent
+      label: Botón tras enviar
+      type: string
+      required: true
+    - name: form_success
+      label: Mensaje de éxito
+      type: string
+      required: true
+    - name: form_error
+      label: Mensaje de error
+      type: string
+      required: true
+    - name: form_new
+      label: Botón «otra consulta»
+      type: string
+      required: true
+    - name: form_pending
+      label: Aviso sin envío directo
+      type: text
+      required: true
+    - name: open_email
+      label: Botón «preparar correo»
+      type: string
+      required: true
+  - name: legal
+    label: Páginas legales
+    type: object
+    fields:
+    - name: legal_info
+      label: Título del pie
+      type: string
+      required: true
+    - name: legal_draft
+      label: Aviso de información provisional
+      type: string
+      required: true
+    - name: privacy
+      label: 'Título: privacidad'
+      type: string
+      required: true
+    - name: privacy_sections
+      label: Apartados de la política de privacidad
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: cookies
+      label: 'Título: cookies'
+      type: string
+      required: true
+    - name: cookies_sections
+      label: Apartados de la política de cookies
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: legal_notice
+      label: 'Título: aviso legal'
+      type: string
+      required: true
+    - name: legal_notice_sections
+      label: Apartados del aviso legal
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+- name: textos-en
+  label: Textos · English
+  type: file
+  path: content/en.yml
+  fields:
+  - name: general
+    label: General y menú
+    type: object
+    fields:
+    - name: nav
+      label: Menú principal
+      type: string
+      list:
+        min: 8
+        max: 8
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: menu
+      label: Texto del botón de menú (móvil)
+      type: string
+      required: true
+    - name: language
+      label: Selector de idioma
+      type: string
+      required: true
+    - name: skip
+      label: Enlace «saltar al contenido» (accesibilidad)
+      type: string
+      required: true
+    - name: home
+      label: Inicio
+      type: string
+      required: true
+  - name: portada
+    label: Portada
+    type: object
+    fields:
+    - name: hero1
+      label: Título, primera línea
+      type: string
+      required: true
+    - name: hero2
+      label: Título, segunda línea (cursiva)
+      type: string
+      required: true
+    - name: hero_text
+      label: Subtítulo
+      type: text
+      required: true
+    - name: hero_india
+      label: Botón de la India
+      type: string
+      required: true
+    - name: hero_contact
+      label: Botón de contacto
+      type: string
+      required: true
+    - name: hero_caption
+      label: Pie de la foto
+      type: string
+      required: true
+    - name: intro_title
+      label: Título de la introducción
+      type: string
+      required: true
+    - name: intro
+      label: Introducción
+      type: text
+      required: true
+  - name: india
+    label: Expedición a la India
+    type: object
+    fields:
+    - name: india_label
+      label: Etiqueta superior
+      type: string
+      required: true
+    - name: india_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: facts
+      label: Datos destacados
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: plan_title
+      label: Título del programa
+      type: string
+      required: true
+    - name: plan_note
+      label: Nota del programa
+      type: text
+      required: true
+    - name: dossier_link
+      label: Enlace al dossier PDF
+      type: string
+      required: true
+    - name: itinerary
+      label: Itinerario
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: day
+        label: Día
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: extra_title
+      label: Título del desplegable
+      type: string
+      required: true
+    - name: extra
+      label: Texto del desplegable
+      type: text
+      required: true
+    - name: map_caption
+      label: Pie del mapa
+      type: string
+      required: true
+  - name: valsesia
+    label: Escuela de Valsesia
+    type: object
+    fields:
+    - name: school_title
+      label: Título
+      type: string
+      required: true
+    - name: school_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: school_detail
+      label: Detalle
+      type: text
+      required: true
+    - name: school_cta
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: school_album
+      label: Enlace al álbum de fotos
+      type: string
+      required: true
+    - name: clinics
+      label: Título de los cursos
+      type: string
+      required: true
+    - name: clinic_names
+      label: Cursos (los precios están en «Contacto, precios y enlaces»)
+      type: string
+      list:
+        min: 3
+        max: 3
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: where
+      label: Título «dónde y cuándo»
+      type: string
+      required: true
+    - name: details
+      label: Dónde, cuándo y qué incluye
+      type: text
+      required: true
+    - name: goals
+      label: Título de los objetivos
+      type: string
+      required: true
+    - name: topics
+      label: Objetivos
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: week
+      label: Título del curso de una semana
+      type: string
+      required: true
+    - name: week_text
+      label: Descripción del curso de una semana
+      type: text
+      required: true
+    - name: includes
+      label: Qué incluye el curso de una semana
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: pdf
+      label: Botón del PDF
+      type: string
+      required: true
+    - name: school_photo_1
+      label: Pie de foto Valsesia 1
+      type: string
+      required: true
+    - name: school_photo_2
+      label: Pie de foto Valsesia 2
+      type: string
+      required: true
+    - name: school_photo_3
+      label: Pie de foto Valsesia 3
+      type: string
+      required: true
+  - name: nosotros
+    label: Quiénes somos
+    type: object
+    fields:
+    - name: about_title
+      label: Título
+      type: string
+      required: true
+    - name: christian
+      label: Presentación de Christian
+      type: text
+      required: true
+    - name: matilde_note
+      label: Nota del perfil de Matilde
+      type: string
+      required: true
+  - name: expediciones
+    label: Expediciones y viajes
+    type: object
+    fields:
+    - name: exp_title
+      label: Título
+      type: string
+      required: true
+    - name: exp_text
+      label: Texto de la expedición 2026
+      type: text
+      required: true
+    - name: read_story
+      label: Enlace «leer la crónica»
+      type: string
+      required: true
+    - name: travel
+      label: Título de viajes internacionales
+      type: string
+      required: true
+    - name: travel_intro
+      label: Presentación de los viajes
+      type: text
+      required: true
+    - name: trips
+      label: Viajes
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: name
+        label: Destino
+        type: string
+        required: true
+      - name: season
+        label: Temporada
+        type: string
+        required: true
+      - name: level
+        label: Nivel
+        type: string
+        required: true
+    - name: travel_note
+      label: Nota sobre los viajes
+      type: text
+      required: true
+  - name: galeria
+    label: Galería
+    type: object
+    fields:
+    - name: gallery
+      label: Título de la galería
+      type: string
+      required: true
+    - name: open_gallery
+      label: Botón «ver la galería»
+      type: string
+      required: true
+    - name: aerial_photos
+      label: Pies de las fotos aéreas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: photos
+      label: Pies de las fotos de la India
+      type: string
+      list:
+        min: 4
+        max: 4
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: expedition_photos
+      label: Pies de las fotos de la expedición
+      type: string
+      list:
+        min: 30
+        max: 30
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: school_gallery
+      label: Título de la galería de formación
+      type: string
+      required: true
+    - name: school_photos
+      label: Pies de las fotos de formación y viajes
+      type: string
+      list:
+        min: 10
+        max: 10
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: blog
+    label: Crónicas (blog)
+    type: object
+    fields:
+    - name: blog_title
+      label: Título
+      type: string
+      required: true
+    - name: stories
+      label: Títulos de las crónicas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: colaboradores
+    label: Colaboradores
+    type: object
+    fields:
+    - name: partners_title
+      label: Título
+      type: string
+      required: true
+    - name: partners_text
+      label: Presentación
+      type: string
+      required: true
+    - name: partners_desc
+      label: Descripciones (Packrafting.cat y Govin Kayak)
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: partner_example
+      label: Nombre del colaborador de ejemplo
+      type: string
+      required: true
+    - name: partner_visit
+      label: Enlace «visitar la web»
+      type: string
+      required: true
+  - name: contacto
+    label: Contacto
+    type: object
+    fields:
+    - name: contact_title
+      label: Título
+      type: string
+      required: true
+    - name: contact_text
+      label: Texto
+      type: string
+      required: true
+    - name: contact_button
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: call
+      label: Texto «llamar»
+      type: string
+      required: true
+    - name: email
+      label: Correo electrónico (etiqueta)
+      type: string
+      required: true
+    - name: email_example
+      label: Nota «correo de ejemplo»
+      type: string
+      required: true
+    - name: pending
+      label: Texto «pendiente»
+      type: string
+      required: true
+    - name: find_us
+      label: Título «encuéntranos» (pie)
+      type: string
+      required: true
+    - name: address_example
+      label: Nota «dirección de ejemplo»
+      type: string
+      required: true
+  - name: formulario
+    label: Formulario de contacto
+    type: object
+    fields:
+    - name: name
+      label: Campo nombre
+      type: string
+      required: true
+    - name: activity
+      label: Campo actividad
+      type: string
+      required: true
+    - name: choose
+      label: Opción «elige una actividad»
+      type: string
+      required: true
+    - name: clinic
+      label: Opción curso de kayak
+      type: string
+      required: true
+    - name: week_course
+      label: Opción semana de kayak
+      type: string
+      required: true
+    - name: galicia
+      label: Opción Galicia y Portugal
+      type: string
+      required: true
+    - name: peru
+      label: Opción Perú
+      type: string
+      required: true
+    - name: norway
+      label: Opción Noruega
+      type: string
+      required: true
+    - name: other
+      label: Opción otra consulta
+      type: string
+      required: true
+    - name: message
+      label: Campo mensaje
+      type: string
+      required: true
+    - name: data_note
+      label: Aviso de protección de datos
+      type: text
+      required: true
+    - name: send
+      label: Botón enviar
+      type: string
+      required: true
+    - name: form_sending
+      label: Mensaje «enviando»
+      type: string
+      required: true
+    - name: form_sent
+      label: Botón tras enviar
+      type: string
+      required: true
+    - name: form_success
+      label: Mensaje de éxito
+      type: string
+      required: true
+    - name: form_error
+      label: Mensaje de error
+      type: string
+      required: true
+    - name: form_new
+      label: Botón «otra consulta»
+      type: string
+      required: true
+    - name: form_pending
+      label: Aviso sin envío directo
+      type: text
+      required: true
+    - name: open_email
+      label: Botón «preparar correo»
+      type: string
+      required: true
+  - name: legal
+    label: Páginas legales
+    type: object
+    fields:
+    - name: legal_info
+      label: Título del pie
+      type: string
+      required: true
+    - name: legal_draft
+      label: Aviso de información provisional
+      type: string
+      required: true
+    - name: privacy
+      label: 'Título: privacidad'
+      type: string
+      required: true
+    - name: privacy_sections
+      label: Apartados de la política de privacidad
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: cookies
+      label: 'Título: cookies'
+      type: string
+      required: true
+    - name: cookies_sections
+      label: Apartados de la política de cookies
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: legal_notice
+      label: 'Título: aviso legal'
+      type: string
+      required: true
+    - name: legal_notice_sections
+      label: Apartados del aviso legal
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+- name: textos-it
+  label: Textos · Italiano
+  type: file
+  path: content/it.yml
+  fields:
+  - name: general
+    label: General y menú
+    type: object
+    fields:
+    - name: nav
+      label: Menú principal
+      type: string
+      list:
+        min: 8
+        max: 8
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: menu
+      label: Texto del botón de menú (móvil)
+      type: string
+      required: true
+    - name: language
+      label: Selector de idioma
+      type: string
+      required: true
+    - name: skip
+      label: Enlace «saltar al contenido» (accesibilidad)
+      type: string
+      required: true
+    - name: home
+      label: Inicio
+      type: string
+      required: true
+  - name: portada
+    label: Portada
+    type: object
+    fields:
+    - name: hero1
+      label: Título, primera línea
+      type: string
+      required: true
+    - name: hero2
+      label: Título, segunda línea (cursiva)
+      type: string
+      required: true
+    - name: hero_text
+      label: Subtítulo
+      type: text
+      required: true
+    - name: hero_india
+      label: Botón de la India
+      type: string
+      required: true
+    - name: hero_contact
+      label: Botón de contacto
+      type: string
+      required: true
+    - name: hero_caption
+      label: Pie de la foto
+      type: string
+      required: true
+    - name: intro_title
+      label: Título de la introducción
+      type: string
+      required: true
+    - name: intro
+      label: Introducción
+      type: text
+      required: true
+  - name: india
+    label: Expedición a la India
+    type: object
+    fields:
+    - name: india_label
+      label: Etiqueta superior
+      type: string
+      required: true
+    - name: india_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: facts
+      label: Datos destacados
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: plan_title
+      label: Título del programa
+      type: string
+      required: true
+    - name: plan_note
+      label: Nota del programa
+      type: text
+      required: true
+    - name: dossier_link
+      label: Enlace al dossier PDF
+      type: string
+      required: true
+    - name: itinerary
+      label: Itinerario
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: day
+        label: Día
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: extra_title
+      label: Título del desplegable
+      type: string
+      required: true
+    - name: extra
+      label: Texto del desplegable
+      type: text
+      required: true
+    - name: map_caption
+      label: Pie del mapa
+      type: string
+      required: true
+  - name: valsesia
+    label: Escuela de Valsesia
+    type: object
+    fields:
+    - name: school_title
+      label: Título
+      type: string
+      required: true
+    - name: school_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: school_detail
+      label: Detalle
+      type: text
+      required: true
+    - name: school_cta
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: school_album
+      label: Enlace al álbum de fotos
+      type: string
+      required: true
+    - name: clinics
+      label: Título de los cursos
+      type: string
+      required: true
+    - name: clinic_names
+      label: Cursos (los precios están en «Contacto, precios y enlaces»)
+      type: string
+      list:
+        min: 3
+        max: 3
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: where
+      label: Título «dónde y cuándo»
+      type: string
+      required: true
+    - name: details
+      label: Dónde, cuándo y qué incluye
+      type: text
+      required: true
+    - name: goals
+      label: Título de los objetivos
+      type: string
+      required: true
+    - name: topics
+      label: Objetivos
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: week
+      label: Título del curso de una semana
+      type: string
+      required: true
+    - name: week_text
+      label: Descripción del curso de una semana
+      type: text
+      required: true
+    - name: includes
+      label: Qué incluye el curso de una semana
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: pdf
+      label: Botón del PDF
+      type: string
+      required: true
+    - name: school_photo_1
+      label: Pie de foto Valsesia 1
+      type: string
+      required: true
+    - name: school_photo_2
+      label: Pie de foto Valsesia 2
+      type: string
+      required: true
+    - name: school_photo_3
+      label: Pie de foto Valsesia 3
+      type: string
+      required: true
+  - name: nosotros
+    label: Quiénes somos
+    type: object
+    fields:
+    - name: about_title
+      label: Título
+      type: string
+      required: true
+    - name: christian
+      label: Presentación de Christian
+      type: text
+      required: true
+    - name: matilde_note
+      label: Nota del perfil de Matilde
+      type: string
+      required: true
+  - name: expediciones
+    label: Expediciones y viajes
+    type: object
+    fields:
+    - name: exp_title
+      label: Título
+      type: string
+      required: true
+    - name: exp_text
+      label: Texto de la expedición 2026
+      type: text
+      required: true
+    - name: read_story
+      label: Enlace «leer la crónica»
+      type: string
+      required: true
+    - name: travel
+      label: Título de viajes internacionales
+      type: string
+      required: true
+    - name: travel_intro
+      label: Presentación de los viajes
+      type: text
+      required: true
+    - name: trips
+      label: Viajes
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: name
+        label: Destino
+        type: string
+        required: true
+      - name: season
+        label: Temporada
+        type: string
+        required: true
+      - name: level
+        label: Nivel
+        type: string
+        required: true
+    - name: travel_note
+      label: Nota sobre los viajes
+      type: text
+      required: true
+  - name: galeria
+    label: Galería
+    type: object
+    fields:
+    - name: gallery
+      label: Título de la galería
+      type: string
+      required: true
+    - name: open_gallery
+      label: Botón «ver la galería»
+      type: string
+      required: true
+    - name: aerial_photos
+      label: Pies de las fotos aéreas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: photos
+      label: Pies de las fotos de la India
+      type: string
+      list:
+        min: 4
+        max: 4
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: expedition_photos
+      label: Pies de las fotos de la expedición
+      type: string
+      list:
+        min: 30
+        max: 30
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: school_gallery
+      label: Título de la galería de formación
+      type: string
+      required: true
+    - name: school_photos
+      label: Pies de las fotos de formación y viajes
+      type: string
+      list:
+        min: 10
+        max: 10
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: blog
+    label: Crónicas (blog)
+    type: object
+    fields:
+    - name: blog_title
+      label: Título
+      type: string
+      required: true
+    - name: stories
+      label: Títulos de las crónicas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: colaboradores
+    label: Colaboradores
+    type: object
+    fields:
+    - name: partners_title
+      label: Título
+      type: string
+      required: true
+    - name: partners_text
+      label: Presentación
+      type: string
+      required: true
+    - name: partners_desc
+      label: Descripciones (Packrafting.cat y Govin Kayak)
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: partner_example
+      label: Nombre del colaborador de ejemplo
+      type: string
+      required: true
+    - name: partner_visit
+      label: Enlace «visitar la web»
+      type: string
+      required: true
+  - name: contacto
+    label: Contacto
+    type: object
+    fields:
+    - name: contact_title
+      label: Título
+      type: string
+      required: true
+    - name: contact_text
+      label: Texto
+      type: string
+      required: true
+    - name: contact_button
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: call
+      label: Texto «llamar»
+      type: string
+      required: true
+    - name: email
+      label: Correo electrónico (etiqueta)
+      type: string
+      required: true
+    - name: email_example
+      label: Nota «correo de ejemplo»
+      type: string
+      required: true
+    - name: pending
+      label: Texto «pendiente»
+      type: string
+      required: true
+    - name: find_us
+      label: Título «encuéntranos» (pie)
+      type: string
+      required: true
+    - name: address_example
+      label: Nota «dirección de ejemplo»
+      type: string
+      required: true
+  - name: formulario
+    label: Formulario de contacto
+    type: object
+    fields:
+    - name: name
+      label: Campo nombre
+      type: string
+      required: true
+    - name: activity
+      label: Campo actividad
+      type: string
+      required: true
+    - name: choose
+      label: Opción «elige una actividad»
+      type: string
+      required: true
+    - name: clinic
+      label: Opción curso de kayak
+      type: string
+      required: true
+    - name: week_course
+      label: Opción semana de kayak
+      type: string
+      required: true
+    - name: galicia
+      label: Opción Galicia y Portugal
+      type: string
+      required: true
+    - name: peru
+      label: Opción Perú
+      type: string
+      required: true
+    - name: norway
+      label: Opción Noruega
+      type: string
+      required: true
+    - name: other
+      label: Opción otra consulta
+      type: string
+      required: true
+    - name: message
+      label: Campo mensaje
+      type: string
+      required: true
+    - name: data_note
+      label: Aviso de protección de datos
+      type: text
+      required: true
+    - name: send
+      label: Botón enviar
+      type: string
+      required: true
+    - name: form_sending
+      label: Mensaje «enviando»
+      type: string
+      required: true
+    - name: form_sent
+      label: Botón tras enviar
+      type: string
+      required: true
+    - name: form_success
+      label: Mensaje de éxito
+      type: string
+      required: true
+    - name: form_error
+      label: Mensaje de error
+      type: string
+      required: true
+    - name: form_new
+      label: Botón «otra consulta»
+      type: string
+      required: true
+    - name: form_pending
+      label: Aviso sin envío directo
+      type: text
+      required: true
+    - name: open_email
+      label: Botón «preparar correo»
+      type: string
+      required: true
+  - name: legal
+    label: Páginas legales
+    type: object
+    fields:
+    - name: legal_info
+      label: Título del pie
+      type: string
+      required: true
+    - name: legal_draft
+      label: Aviso de información provisional
+      type: string
+      required: true
+    - name: privacy
+      label: 'Título: privacidad'
+      type: string
+      required: true
+    - name: privacy_sections
+      label: Apartados de la política de privacidad
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: cookies
+      label: 'Título: cookies'
+      type: string
+      required: true
+    - name: cookies_sections
+      label: Apartados de la política de cookies
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: legal_notice
+      label: 'Título: aviso legal'
+      type: string
+      required: true
+    - name: legal_notice_sections
+      label: Apartados del aviso legal
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+- name: textos-fr
+  label: Textos · Français
+  type: file
+  path: content/fr.yml
+  fields:
+  - name: general
+    label: General y menú
+    type: object
+    fields:
+    - name: nav
+      label: Menú principal
+      type: string
+      list:
+        min: 8
+        max: 8
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: menu
+      label: Texto del botón de menú (móvil)
+      type: string
+      required: true
+    - name: language
+      label: Selector de idioma
+      type: string
+      required: true
+    - name: skip
+      label: Enlace «saltar al contenido» (accesibilidad)
+      type: string
+      required: true
+    - name: home
+      label: Inicio
+      type: string
+      required: true
+  - name: portada
+    label: Portada
+    type: object
+    fields:
+    - name: hero1
+      label: Título, primera línea
+      type: string
+      required: true
+    - name: hero2
+      label: Título, segunda línea (cursiva)
+      type: string
+      required: true
+    - name: hero_text
+      label: Subtítulo
+      type: text
+      required: true
+    - name: hero_india
+      label: Botón de la India
+      type: string
+      required: true
+    - name: hero_contact
+      label: Botón de contacto
+      type: string
+      required: true
+    - name: hero_caption
+      label: Pie de la foto
+      type: string
+      required: true
+    - name: intro_title
+      label: Título de la introducción
+      type: string
+      required: true
+    - name: intro
+      label: Introducción
+      type: text
+      required: true
+  - name: india
+    label: Expedición a la India
+    type: object
+    fields:
+    - name: india_label
+      label: Etiqueta superior
+      type: string
+      required: true
+    - name: india_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: facts
+      label: Datos destacados
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: plan_title
+      label: Título del programa
+      type: string
+      required: true
+    - name: plan_note
+      label: Nota del programa
+      type: text
+      required: true
+    - name: dossier_link
+      label: Enlace al dossier PDF
+      type: string
+      required: true
+    - name: itinerary
+      label: Itinerario
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: day
+        label: Día
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: extra_title
+      label: Título del desplegable
+      type: string
+      required: true
+    - name: extra
+      label: Texto del desplegable
+      type: text
+      required: true
+    - name: map_caption
+      label: Pie del mapa
+      type: string
+      required: true
+  - name: valsesia
+    label: Escuela de Valsesia
+    type: object
+    fields:
+    - name: school_title
+      label: Título
+      type: string
+      required: true
+    - name: school_intro
+      label: Presentación
+      type: text
+      required: true
+    - name: school_detail
+      label: Detalle
+      type: text
+      required: true
+    - name: school_cta
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: school_album
+      label: Enlace al álbum de fotos
+      type: string
+      required: true
+    - name: clinics
+      label: Título de los cursos
+      type: string
+      required: true
+    - name: clinic_names
+      label: Cursos (los precios están en «Contacto, precios y enlaces»)
+      type: string
+      list:
+        min: 3
+        max: 3
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: where
+      label: Título «dónde y cuándo»
+      type: string
+      required: true
+    - name: details
+      label: Dónde, cuándo y qué incluye
+      type: text
+      required: true
+    - name: goals
+      label: Título de los objetivos
+      type: string
+      required: true
+    - name: topics
+      label: Objetivos
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Descripción
+        type: text
+        required: true
+    - name: week
+      label: Título del curso de una semana
+      type: string
+      required: true
+    - name: week_text
+      label: Descripción del curso de una semana
+      type: text
+      required: true
+    - name: includes
+      label: Qué incluye el curso de una semana
+      type: string
+      list:
+        min: 1
+      required: true
+    - name: pdf
+      label: Botón del PDF
+      type: string
+      required: true
+    - name: school_photo_1
+      label: Pie de foto Valsesia 1
+      type: string
+      required: true
+    - name: school_photo_2
+      label: Pie de foto Valsesia 2
+      type: string
+      required: true
+    - name: school_photo_3
+      label: Pie de foto Valsesia 3
+      type: string
+      required: true
+  - name: nosotros
+    label: Quiénes somos
+    type: object
+    fields:
+    - name: about_title
+      label: Título
+      type: string
+      required: true
+    - name: christian
+      label: Presentación de Christian
+      type: text
+      required: true
+    - name: matilde_note
+      label: Nota del perfil de Matilde
+      type: string
+      required: true
+  - name: expediciones
+    label: Expediciones y viajes
+    type: object
+    fields:
+    - name: exp_title
+      label: Título
+      type: string
+      required: true
+    - name: exp_text
+      label: Texto de la expedición 2026
+      type: text
+      required: true
+    - name: read_story
+      label: Enlace «leer la crónica»
+      type: string
+      required: true
+    - name: travel
+      label: Título de viajes internacionales
+      type: string
+      required: true
+    - name: travel_intro
+      label: Presentación de los viajes
+      type: text
+      required: true
+    - name: trips
+      label: Viajes
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: name
+        label: Destino
+        type: string
+        required: true
+      - name: season
+        label: Temporada
+        type: string
+        required: true
+      - name: level
+        label: Nivel
+        type: string
+        required: true
+    - name: travel_note
+      label: Nota sobre los viajes
+      type: text
+      required: true
+  - name: galeria
+    label: Galería
+    type: object
+    fields:
+    - name: gallery
+      label: Título de la galería
+      type: string
+      required: true
+    - name: open_gallery
+      label: Botón «ver la galería»
+      type: string
+      required: true
+    - name: aerial_photos
+      label: Pies de las fotos aéreas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: photos
+      label: Pies de las fotos de la India
+      type: string
+      list:
+        min: 4
+        max: 4
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: expedition_photos
+      label: Pies de las fotos de la expedición
+      type: string
+      list:
+        min: 30
+        max: 30
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: school_gallery
+      label: Título de la galería de formación
+      type: string
+      required: true
+    - name: school_photos
+      label: Pies de las fotos de formación y viajes
+      type: string
+      list:
+        min: 10
+        max: 10
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: blog
+    label: Crónicas (blog)
+    type: object
+    fields:
+    - name: blog_title
+      label: Título
+      type: string
+      required: true
+    - name: stories
+      label: Títulos de las crónicas
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+  - name: colaboradores
+    label: Colaboradores
+    type: object
+    fields:
+    - name: partners_title
+      label: Título
+      type: string
+      required: true
+    - name: partners_text
+      label: Presentación
+      type: string
+      required: true
+    - name: partners_desc
+      label: Descripciones (Packrafting.cat y Govin Kayak)
+      type: string
+      list:
+        min: 2
+        max: 2
+      description: 'Cada texto corresponde a un elemento fijo de la página, en el mismo orden: cámbialos, pero no añadas ni quites.'
+      required: true
+    - name: partner_example
+      label: Nombre del colaborador de ejemplo
+      type: string
+      required: true
+    - name: partner_visit
+      label: Enlace «visitar la web»
+      type: string
+      required: true
+  - name: contacto
+    label: Contacto
+    type: object
+    fields:
+    - name: contact_title
+      label: Título
+      type: string
+      required: true
+    - name: contact_text
+      label: Texto
+      type: string
+      required: true
+    - name: contact_button
+      label: Botón de WhatsApp
+      type: string
+      required: true
+    - name: call
+      label: Texto «llamar»
+      type: string
+      required: true
+    - name: email
+      label: Correo electrónico (etiqueta)
+      type: string
+      required: true
+    - name: email_example
+      label: Nota «correo de ejemplo»
+      type: string
+      required: true
+    - name: pending
+      label: Texto «pendiente»
+      type: string
+      required: true
+    - name: find_us
+      label: Título «encuéntranos» (pie)
+      type: string
+      required: true
+    - name: address_example
+      label: Nota «dirección de ejemplo»
+      type: string
+      required: true
+  - name: formulario
+    label: Formulario de contacto
+    type: object
+    fields:
+    - name: name
+      label: Campo nombre
+      type: string
+      required: true
+    - name: activity
+      label: Campo actividad
+      type: string
+      required: true
+    - name: choose
+      label: Opción «elige una actividad»
+      type: string
+      required: true
+    - name: clinic
+      label: Opción curso de kayak
+      type: string
+      required: true
+    - name: week_course
+      label: Opción semana de kayak
+      type: string
+      required: true
+    - name: galicia
+      label: Opción Galicia y Portugal
+      type: string
+      required: true
+    - name: peru
+      label: Opción Perú
+      type: string
+      required: true
+    - name: norway
+      label: Opción Noruega
+      type: string
+      required: true
+    - name: other
+      label: Opción otra consulta
+      type: string
+      required: true
+    - name: message
+      label: Campo mensaje
+      type: string
+      required: true
+    - name: data_note
+      label: Aviso de protección de datos
+      type: text
+      required: true
+    - name: send
+      label: Botón enviar
+      type: string
+      required: true
+    - name: form_sending
+      label: Mensaje «enviando»
+      type: string
+      required: true
+    - name: form_sent
+      label: Botón tras enviar
+      type: string
+      required: true
+    - name: form_success
+      label: Mensaje de éxito
+      type: string
+      required: true
+    - name: form_error
+      label: Mensaje de error
+      type: string
+      required: true
+    - name: form_new
+      label: Botón «otra consulta»
+      type: string
+      required: true
+    - name: form_pending
+      label: Aviso sin envío directo
+      type: text
+      required: true
+    - name: open_email
+      label: Botón «preparar correo»
+      type: string
+      required: true
+  - name: legal
+    label: Páginas legales
+    type: object
+    fields:
+    - name: legal_info
+      label: Título del pie
+      type: string
+      required: true
+    - name: legal_draft
+      label: Aviso de información provisional
+      type: string
+      required: true
+    - name: privacy
+      label: 'Título: privacidad'
+      type: string
+      required: true
+    - name: privacy_sections
+      label: Apartados de la política de privacidad
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: cookies
+      label: 'Título: cookies'
+      type: string
+      required: true
+    - name: cookies_sections
+      label: Apartados de la política de cookies
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true
+    - name: legal_notice
+      label: 'Título: aviso legal'
+      type: string
+      required: true
+    - name: legal_notice_sections
+      label: Apartados del aviso legal
+      type: object
+      list:
+        min: 1
+      fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: text
+        label: Texto
+        type: text
+        required: true

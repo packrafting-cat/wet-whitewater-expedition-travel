@@ -1,0 +1,15 @@
+# Datos comunes a todos los idiomas: contacto, precios y enlaces.
+contacto:
+  phone: +39 339 702 33 64
+  email: wetexpeditions@gmail.com
+  instagram: ''
+  youtube: ''
+  address: Via del Fiume 8 · 00000 Valle del Fiume, Italia
+precios:
+  clinic_prices:
+  - 85
+  - 160
+  - 250
+  week_price: 800
+enlaces:
+  valsesia_album: https://photos.app.goo.gl/xGfWMD2TqpR5mhzV6

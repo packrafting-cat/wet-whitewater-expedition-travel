@@ -1,19 +1,21 @@
-from legal import LEGAL_DETAILS, LEGAL_REFERENCES
-"""Generate the static pages for Cloudflare Pages."""
+"""Generate the static pages for Cloudflare Pages from content/*.yml."""
 from html import escape
 from pathlib import Path
 
 from contact import (
-    CONTACT_COPY, EMAIL, EXAMPLE_ADDRESS, EXAMPLE_EMAIL, LEGAL_COPY,
-    LEGAL_PAGES, PHONE, TEL, WHATSAPP, contact_form, header_contacts, icon,
+    EMAIL, EXAMPLE_ADDRESS, EXAMPLE_EMAIL, PHONE, TEL, WHATSAPP, contact_form, header_contacts, icon,
 )
-from content import COPY, EXPEDITION_PHOTOS, LANGUAGES
-from school import SCHOOL, PHOTOS
+from content import COPY, EXPEDITION_PHOTOS, LANGUAGES, LEGAL_PAGES, LEGAL_SECTIONS, PHOTOS, SCHOOL, SETTINGS
 
 ROOT = Path(__file__).resolve().parent
 BRAND = 'Whitewater Expedition Travel'
 CHRONICLE = 'https://blog.packrafting.cat/kayak-packraft-en-los-rios-alaknanda-ganges-india-mama-ganges-expedition'
 ESERA = 'https://pirineorafting.com/expediciones-de-kayak-en-la-india/'
+LEGAL_REFERENCES = {
+    'privacy.html': ('RGPD · GDPR', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'),
+    'cookies.html': ('Garante per la protezione dei dati personali', 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876'),
+    'legal-notice.html': ('Directive (EU) 2015/2302', 'https://eur-lex.europa.eu/eli/dir/2015/2302/oj'),
+}
 NAV = ('india', 'valsesia', 'nosotros', 'expediciones', 'colaboradores', 'galeria', 'blog', 'contacto')
 
 
@@ -30,7 +32,7 @@ def page_path(locale, page):
 
 def render(locale, index, page, target):
     def t(key):
-        return escape((CONTACT_COPY if key in CONTACT_COPY else COPY)[key][index], quote=True)
+        return escape(COPY[key][index], quote=True)
 
     def items(key):
         return t(key).split('|')
@@ -73,8 +75,7 @@ def render(locale, index, page, target):
     if page in LEGAL_PAGES:
         title = t(legal_titles[page])
         description = t('legal_draft')
-        overview = LEGAL_COPY[page][index]
-        sections = (*zip(overview[::2], overview[1::2]), *LEGAL_DETAILS[page][index])
+        sections = LEGAL_SECTIONS[locale][page]
         legal_content = ''.join(f'<h2>{escape(heading)}</h2><p>{escape(body)}</p>' for heading, body in sections)
         reference, reference_url = LEGAL_REFERENCES[page]
         main = f'''
@@ -133,7 +134,7 @@ def render(locale, index, page, target):
             f'<article><p class="eyebrow">{source}</p><h3><a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a></h3><p>{t("read_story")}</p></article>'
             for source, url, title in zip(('Packrafting.cat', 'Rafting Ésera'), (CHRONICLE, ESERA), items('stories'), strict=True)
         )
-        clinics = ''.join(f'<article class="programme-card"><h4>{escape(name)}</h4><p class="price">{price} €</p></article>' for name, price in zip(school['clinic_names'], (85,160,250), strict=True))
+        clinics = ''.join(f'<article class="programme-card"><h4>{escape(name)}</h4><p class="price">{price} €</p></article>' for name, price in zip(school['clinic_names'], SETTINGS['clinic_prices'], strict=True))
         topics = ''.join(f'<article class="programme-card"><h4>{escape(name)}</h4><p>{escape(desc)}</p></article>' for name, desc in school['topics'])
         includes = ''.join(f'<li>{escape(item)}</li>' for item in school['includes'])
         trips = ''.join(f'<article class="programme-card"><h3>{escape(name)}</h3><p><strong>{escape(season)}</strong></p><p>{escape(level)}</p><a class="text-link" href="#contacto">{t("hero_contact")}</a></article>' for name, season, level in school['trips'])
@@ -169,7 +170,7 @@ def render(locale, index, page, target):
               <p>{t('school_detail')}</p>
               <div class="buttons">
                 <a class="button primary" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">{t('school_cta')}</a>
-                <a class="text-link" href="https://photos.app.goo.gl/xGfWMD2TqpR5mhzV6" target="_blank" rel="noopener noreferrer">{t('school_album')}</a>
+                <a class="text-link" href="{escape(SETTINGS['valsesia_album'], quote=True)}" target="_blank" rel="noopener noreferrer">{t('school_album')}</a>
               </div>
             </div>
             <div class="valsesia-photos">
@@ -183,7 +184,7 @@ def render(locale, index, page, target):
               <h3>{st('goals')}</h3><div class="programme-grid">{topics}</div>
               <article class="week-course programme-card">
                 {picture('gallery/school-kayaks', escape(school['photos'][5]))}
-                <div><h3>{st('week')}</h3><p class="price">800 €</p><p>{st('week_text')}</p><ul>{includes}</ul><a class="button primary" href="#contacto">{t('hero_contact')}</a></div>
+                <div><h3>{st('week')}</h3><p class="price">{SETTINGS['week_price']} €</p><p>{st('week_text')}</p><ul>{includes}</ul><a class="button primary" href="#contacto">{t('hero_contact')}</a></div>
               </article>
               <div class="programme-download"><a class="button primary" href="{base}dossiers/valsesia-kayak-technique-{locale}.pdf" hreflang="{locale}" target="_blank" rel="noopener noreferrer">{st('pdf')}</a></div>
             </div>

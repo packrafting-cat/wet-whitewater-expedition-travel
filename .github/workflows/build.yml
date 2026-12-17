@@ -1,0 +1,54 @@
+name: Generar la web
+
+# Cuando se guardan textos (desde Pages CMS o a mano), regenera el HTML y lo sube.
+# Cloudflare Pages publica automáticamente el commit resultante.
+# Si algún texto no es válido, el paso «Generar páginas» falla con un mensaje
+# que indica el archivo y el campo, y la web publicada no cambia.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - '*.py'
+      - 'requirements.txt'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar páginas
+        run: python build.py
+
+      - name: Subir el HTML generado
+        run: |
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then
+            echo "El HTML ya estaba al día."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerar páginas desde content/"
+          git pull --rebase origin main
+          git push origin HEAD:main

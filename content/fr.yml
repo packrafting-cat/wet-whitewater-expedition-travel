@@ -1,0 +1,243 @@
+# Textos de la web en Français. Se editan desde Pages CMS o a mano.
+general:
+  nav:
+  - Inde
+  - Valsesia
+  - À propos
+  - Expéditions
+  - Partenaires
+  - Galerie
+  - Blog
+  - Contact
+  menu: Menu
+  language: Langue
+  skip: Aller au contenu
+  home: Accueil
+portada:
+  hero1: Le monde
+  hero2: vu du fleuve.
+  hero_text: Des expéditions en kayak d’eau vive. Du Gange aux rivières qu’il nous reste à découvrir.
+  hero_india: Expédition en Inde
+  hero_contact: Nous contacter
+  hero_caption: Eaux vives vues du ciel
+  intro_title: Voyager au fil de l’eau
+  intro: WET est né pour organiser des expéditions en kayak d’eau vive dans le monde entier. Nous voulons partager des journées sur l’eau, des nuits sur les berges et des rencontres avec les habitants des vallées que nous traversons.
+india:
+  india_label: Inde · Himalaya
+  india_intro: Depuis Rishikesh, explorez le Gange et ses affluents entre vagues puissantes, bivouacs sur les berges et villages au pied de l’Himalaya.
+  facts:
+  - Base à Rishikesh
+  - Kayak et rafting dans le dossier
+  - Deux nuits en bivouac en 2026
+  plan_title: Programme du dossier d’origine
+  plan_note: Le dossier présente un voyage de huit jours. Le parcours, le tarif et les dates de la prochaine édition restent à confirmer.
+  dossier_link: Ouvrir le dossier en français (PDF)
+  itinerary:
+  - day: Jour 1
+    text: Arrivée à Dehradun et transfert à Rishikesh.
+  - day: Jours 2 et 3
+    text: Deux journées d’adaptation sur le parcours classique du Gange, long de 16 km.
+  - day: Jours 4 à 6
+    text: Descente du Bhagirathi puis du Gange, avec deux bivouacs sur des plages et une arrivée à Ram Jhula.
+  - day: Jours 7 et 8
+    text: Journée de repos et transfert à l’aéroport.
+  extra_title: Encadrement, logistique et activités facultatives
+  extra: Le dossier prévoit l’encadrement, le transport, les hôtels, les bivouacs et les repas. Il évoque aussi la location de kayaks et une extension de randonnée. Demandez à l’équipe le niveau requis, l’équipement et les prestations du prochain départ.
+  map_caption: Carte illustrée de l’expédition 2026
+valsesia:
+  school_title: École de kayak en Valsesia
+  school_intro: Apprenez à lire la rivière en Valsesia, dans les Alpes italiennes. Que vous découvriez le courant ou pratiquiez déjà l’eau vive, nous partons de vos acquis.
+  school_detail: Nous pouvons travailler les entrées et sorties de contre-courant, les bacs et le choix des trajectoires. Parlez à Chris de votre expérience et de vos objectifs pour choisir une séance et un parcours adaptés à votre niveau et aux conditions de la rivière.
+  school_cta: Contacter Chris au sujet de l’école
+  school_album: Voir l’album de Valsesia
+  clinics: Stages de kayak · Du débutant au confirmé
+  clinic_names:
+  - Séance unique
+  - Stage de 2 jours
+  - Stage de 3 jours
+  where: Où, quand et prestations incluses
+  details: Sur la Sesia et ses affluents, au centre Eddyline à Campertogno. Les dates dépendent des disponibilités, de la météo et du débit. Chaque journée dure 6 heures dont 3 sur l’eau. Il faut savoir nager ; tout le matériel technique est inclus (casque, gilet, etc.).
+  goals: Objectifs de la formation
+  topics:
+  - title: Lecture de l’eau
+    text: Courant principal, contre-courants, lignes de courant, rouleaux, trous et déflecteurs.
+  - title: Sécurité
+    text: Nage en courant, positions défensive et offensive, signaux, identification des dangers, sauvetage et autosauvetage avec corde et matériel technique.
+  - title: Navigation et technique
+    text: Entrées dans le courant et les contres, bacs, angle du kayak, coups de pagaie directionnels et propulsifs, reconnaissance et descente d’un parcours.
+  week: Une semaine de kayak · Stage complet
+  week_text: 'Forfait de sept jours adapté à tous les niveaux. Les journées ne doivent pas être consécutives : l’objectif est une pratique régulière et une progression technique pour de nouvelles aventures.'
+  includes:
+  - Cours théoriques et pratiques
+  - Descentes guidées
+  - Transport et logistique
+  - Matériel technique complet
+  - Hébergement en auberge et lit
+  pdf: Télécharger le programme kayak (PDF en français)
+  school_photo_1: Kayakistes sur la berge
+  school_photo_2: Kayak jaune franchissant une cascade en Valsesia
+  school_photo_3: Kayak bleu dans un rapide de Valsesia
+nosotros:
+  about_title: Les personnes derrière WET
+  christian: Kayakiste italien et guide d’eau vive, Christian a donné l’impulsion aux expéditions de WET en Inde et fait partie de l’équipe de Govin Kayak.
+  matilde_note: Profil provisoire · photo d’illustration
+expediciones:
+  exp_title: Expéditions
+  exp_text: En novembre 2026, le groupe est parti de Rampur sur l’Alaknanda et a rejoint Rishikesh par le Gange après trois jours sur l’eau et deux nuits en bivouac.
+  read_story: Lire en espagnol
+  travel: Voyages et expéditions internationales en kayak
+  travel_intro: Des années d’expérience sur les rivières du monde réunissent la passion de l’enseignement du kayak et du voyage. Programme en collaboration avec Govin Kayak, école de kayak basée en Espagne.
+  trips:
+  - name: Galice et Portugal
+    season: Janvier à mars
+    level: Tous niveaux
+  - name: Inde · Gange
+    season: Novembre · expédition de 3 jours
+    level: Tous niveaux, selon le programme
+  - name: Pérou · Marañón
+    season: Octobre · expédition de 8 jours
+    level: Niveau intermédiaire
+  - name: Norvège
+    season: Août · 7 jours
+    level: Niveau intermédiaire
+  travel_note: Périodes indicatives du dossier. Dates précises, itinéraires, disponibilités et prérequis à confirmer avec WET. Et d’autres destinations à découvrir.
+galeria:
+  gallery: Au fil des images
+  open_gallery: Voir la galerie
+  aerial_photos:
+  - Groupe de kayakistes vu du ciel
+  - Kayaks sur une eau turquoise au pied d’une paroi rocheuse
+  photos:
+  - Le groupe sur la berge
+  - Kayak dans les vagues
+  - Coucher de soleil sur le fleuve
+  - Sommets de l’Himalaya
+  expedition_photos:
+  - Kayak dans un rapide rocheux
+  - Embarcations sur une plage de l’Himalaya
+  - Kayakistes dans le canyon
+  - Eau turquoise entre les parois
+  - Navigation près de la berge
+  - Packrafts sur la plage
+  - Bivouac au bord de l’eau
+  - Feu au bivouac
+  - Coucher de soleil sur les montagnes
+  - Briefing avant la descente
+  - Kayaks entre de gros rochers
+  - Un rapide vu d’en haut
+  - Kayakistes en file
+  - Un passage entre les rochers
+  - Packrafts jaunes sur la berge
+  - Vue vers l’aval
+  - Pagaie levée
+  - Un kayak vert dans le canyon
+  - Un kayak rouge sur la berge
+  - À côté d’un rocher sur la berge
+  - Le bivouac vu du fleuve
+  - Embarcations sur une plage de gravier
+  - Préparatifs au bord du fleuve
+  - Un packraft près de la berge
+  - Transport du matériel
+  - À côté du véhicule de navette
+  - En kayak devant un bâtiment au bord de l’eau
+  - Kayaks sous une paroi rocheuse
+  - Reconnaissance du rapide
+  - Kayakistes sur la berge
+  school_gallery: Formation et voyages en kayak
+  school_photos:
+  - Kayakistes sur une rivière entre les montagnes
+  - Rivière turquoise vue du ciel
+  - Kayakiste en eau vive
+  - Kayak dans un rapide
+  - Descente d’une cascade
+  - Kayaks sur une chute
+  - Rivière de montagne et rapides
+  - À la pagaie au coucher du soleil
+  - Transport de kayaks
+  - Kayak sur une rivière à gros volume
+blog:
+  blog_title: Récits du fleuve
+  stories:
+  - Trois jours sur l’Alaknanda et le Gange
+  - Expéditions en kayak en Inde
+colaboradores:
+  partners_title: Partenaires
+  partners_text: Nous partageons la rivière avec des guides, des écoles et des communautés d’eau vive.
+  partners_desc:
+  - Association et communauté de packraft qui documente parcours et expéditions.
+  - École de kayak et équipe de guides en Galice et dans le massif de Gredos, avec Alfredo Govinda (Fredy).
+  partner_example: Partenaire fictif
+  partner_visit: Visiter le site
+contacto:
+  contact_title: Parlons de votre prochaine rivière
+  contact_text: Écrivez-nous pour connaître les prochaines dates, le niveau de pagaie ou le matériel nécessaire.
+  contact_button: Écrire à Christian sur WhatsApp
+  call: Appeler Chris
+  email: Adresse e-mail
+  email_example: E-mail d’exemple
+  pending: à venir
+  find_us: Nous trouver
+  address_example: Adresse fictive à titre d’exemple
+formulario:
+  name: Nom
+  activity: Activité
+  choose: Choisissez une activité
+  clinic: Stage de kayak
+  week_course: Semaine de kayak
+  galicia: Galice et Portugal
+  peru: Pérou · Marañón
+  norway: Norvège
+  other: Autre demande
+  message: Message
+  data_note: Vos données seront envoyées via Web3Forms à wetexpeditions@gmail.com pour répondre à votre demande.
+  send: Envoyer la demande
+  form_sending: Envoi en cours…
+  form_sent: Demande envoyée
+  form_success: Merci ! Votre demande a été envoyée.
+  form_error: L’envoi n’a pas pu être confirmé. Réessayez ou contactez-nous par e-mail ou WhatsApp.
+  form_new: Envoyer une autre demande
+  form_pending: En attendant l’envoi direct, le formulaire ouvre votre application e-mail avec le message préparé. Envoyez-le depuis celle-ci.
+  open_email: Préparer le courriel
+legal:
+  legal_info: Informations légales
+  legal_draft: Informations provisoires. Identité de l’éditeur et textes à valider.
+  privacy: Politique de confidentialité
+  privacy_sections:
+  - title: Demandes par WhatsApp
+    text: Si vous nous écrivez, nous utilisons vos coordonnées et votre message pour traiter la demande. WhatsApp applique sa propre politique de confidentialité.
+  - title: Formulaire web
+    text: Le formulaire utilise Web3Forms pour transmettre nom, e-mail, activité et message à wetexpeditions@gmail.com. Pour les questions de confidentialité, écrivez à cette adresse. L’identité juridique de l’éditeur et les durées de conservation restent à valider.
+  - title: Données, finalités et base juridique
+    text: Une demande peut inclure votre nom, vos coordonnées, votre message et votre expérience en rivière. Les données nécessaires à un devis ou à une réservation peuvent être traitées pour des mesures précontractuelles ou l’exécution du contrat. Les obligations fiscales et de sécurité relèvent des règles applicables.
+  - title: Santé et urgences
+    text: Évitez d’envoyer des documents médicaux, des passeports ou des données de tiers lors du premier contact. Si un départ exige des informations de santé ou un contact d’urgence, les données requises, le canal d’envoi et les personnes autorisées seront précisés. Les données de santé exigent une condition supplémentaire de licéité et un accès limité.
+  - title: Prestataires et voyages hors EEE
+    text: L’organisation peut nécessiter un partage limité avec les guides, hébergeurs, transporteurs ou services d’assistance. Les destinataires ou leurs catégories et les garanties des transferts internationaux doivent être précisés avant la collecte.
+  - title: Conservation et droits
+    text: Les demandes sont conservées le temps nécessaire pour répondre et traiter les réclamations éventuelles. Les réservations sont aussi soumises aux obligations légales. Selon le cas, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité, vous opposer au traitement, retirer votre consentement et saisir l’autorité compétente. Les coordonnées du responsable et les critères précis de conservation restent à publier.
+  cookies: Politique de cookies
+  cookies_sections:
+  - title: Utilisation sur le site
+    text: Le code du site WET ne dépose pas de cookies de mesure d’audience ou de publicité. Les cookies de l’hébergement restent à vérifier.
+  - title: Liens externes
+    text: WhatsApp, Instagram et YouTube peuvent appliquer leurs propres politiques lorsque vous ouvrez leurs sites.
+  - title: Cookies nécessaires et journaux du serveur
+    text: Des technologies strictement nécessaires peuvent servir à fournir les pages ou à protéger le site. L’hébergeur peut journaliser les requêtes, adresses IP et erreurs. Ces journaux sont gérés séparément du stockage dans le navigateur.
+  - title: Services et contenus tiers
+    text: WhatsApp, Instagram et les sites partenaires s’ouvrent via des liens. Après le clic, le prestataire externe peut identifier le visiteur ou utiliser ses propres technologies selon sa politique.
+  - title: Préférences et évolutions
+    text: Vous pouvez supprimer ou bloquer les cookies dans votre navigateur. Si des technologies facultatives soumises au consentement sont ajoutées, leur finalité, leur prestataire et leur durée seront précisés, avec des options pour accepter, refuser et retirer le consentement.
+  legal_notice: Mentions légales
+  legal_notice_sections:
+  - title: Éditeur du site
+    text: Whitewater Expedition Travel est le nom du projet. L’identité légale, l’adresse et les données d’immatriculation restent à confirmer.
+  - title: Informations sur les expéditions
+    text: Vérifiez les dates, les prix, les conditions et les prérequis de chaque sortie directement avec Chris.
+  - title: Réservation et prestations contractuelles
+    text: Avant de payer, confirmez par écrit qui organise et facture le voyage, le prix total, les prestations incluses, les prestataires locaux, les conditions de modification et d’annulation et le contact d’assistance. Si l’offre constitue un forfait touristique, les droits et obligations applicables s’imposent.
+  - title: Niveau, matériel et décisions en rivière
+    text: Une expédition en eau vive comporte un risque de blessure grave. Débit, météo, obstacles et accès peuvent changer. La fiche du voyage doit préciser niveau, expérience, matériel et conditions de participation. Le responsable peut modifier le parcours, imposer un portage ou suspendre l’activité pour la sécurité, selon les conditions et droits applicables.
+  - title: Assurance, secours et assistance
+    text: Avant de réserver, vérifiez par écrit la couverture du kayak en eau vive pour le niveau et la destination concernés, ainsi que la recherche et le sauvetage, l’évacuation, l’assistance médicale et le rapatriement. En zone isolée, les communications et l’accès des secours peuvent être limités. Confirmez les autorisations, l’assistance et la couverture de l’organisateur.
+  - title: Responsabilité et utilisation des contenus
+    text: La reconnaissance des risques ne supprime ni les obligations légales de l’organisateur ni les droits des voyageurs. Les récits, photos et cartes illustrent les expéditions et ne constituent pas des instructions de navigation. Leur réutilisation dépend des droits des titulaires et des licences applicables.

@@ -53,4 +53,19 @@ Con una primera expedición bien explicada ya hay un enlace que compartir. Cuand
 
 Los cuatro formularios están configurados para Web3Forms con la clave pública facilitada por el titular. Envían nombre, correo, actividad y mensaje; muestran confirmación localizada únicamente tras el éxito de la API. Tras desplegar, realizar una consulta de prueba y confirmar recepción en wetexpeditions@gmail.com. Validar los datos legales del titular y los plazos de conservación.
 
-El programa de Valsesia está disponible en castellano, inglés, italiano (original) y francés en dossiers/valsesia-kayak-technique-{idioma}.pdf. La información web traducida se mantiene en school.py.
+El programa de Valsesia está disponible en castellano, inglés, italiano (original) y francés en dossiers/valsesia-kayak-technique-{idioma}.pdf. La información web traducida se mantiene en content/*.yml.
+
+## Editar los textos de la web
+
+Los textos ya no están en el código. Están en la carpeta `content/`:
+
+- `content/es.yml`, `en.yml`, `it.yml` y `fr.yml`: todos los textos de cada idioma, ordenados por secciones de la página.
+- `content/settings.yml`: teléfono, correo, redes, dirección, precios y enlace del álbum, comunes a todos los idiomas.
+
+Se pueden editar desde **Pages CMS** (https://app.pagescms.org), que muestra formularios en lugar de archivos, o a mano en GitHub. La configuración del editor está en `.pages.yml`.
+
+Al guardar, la GitHub Action «Generar la web» ejecuta `build.py`, sube el HTML y Cloudflare Pages lo publica en uno o dos minutos. Si un texto no es válido (un campo vacío, un pie de foto de más o de menos…), la acción falla con un mensaje que indica el archivo y el campo, y la web publicada no cambia.
+
+Ten en cuenta que cada idioma se edita por separado: un cambio en castellano no se traslada solo a los demás idiomas.
+
+Para generar las páginas en local: `pip install -r requirements.txt` y `python build.py`.
