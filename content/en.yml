@@ -1,14 +1,13 @@
-# Textos de la web en English. Se editan desde Pages CMS o a mano.
 general:
   nav:
-  - India
-  - Valsesia
-  - About us
-  - Expeditions
-  - Partners
-  - Gallery
-  - Blog
-  - Contact
+    - India
+    - Italy
+    - About us
+    - Expeditions
+    - Partners
+    - Gallery
+    - Blog
+    - Contact
   menu: Menu
   language: Language
   skip: Skip to content
@@ -16,161 +15,207 @@ general:
 portada:
   hero1: See the world
   hero2: from the river.
-  hero_text: Whitewater kayak expeditions. From the Ganges to the rivers we have yet to discover.
+  hero_text: >-
+    Whitewater kayak expeditions. From the Ganges to the rivers we have yet to
+    discover.
   hero_india: Explore the India trip
   hero_contact: Get in touch
   hero_caption: Whitewater from above
   intro_title: Travel where the river leads
-  intro: WET was born to organise whitewater kayak expeditions around the world. We want to share days on the water, nights on the riverbank and time with the people who live along the rivers we paddle.
+  intro: >-
+    WET was born to organise whitewater kayak expeditions around the world. We
+    want to share days on the water, nights on the riverbank and time with the
+    people who live along the rivers we paddle.
 india:
   india_label: India · Himalaya
-  india_intro: From Rishikesh, explore the Ganges and its tributaries among big-water waves, riverside camps and villages in the Himalayan foothills.
+  india_intro: >-
+    From Rishikesh, explore the Ganges and its tributaries among big-water
+    waves, riverside camps and villages in the Himalayan foothills.
   facts:
-  - Based in Rishikesh
-  - Kayaking and rafting in the original dossier
-  - Two nights of camping in 2026
+    - Based in Rishikesh
+    - Kayaking and rafting in the original dossier
+    - Two nights of camping in 2026
   plan_title: Itinerary from the original dossier
-  plan_note: The dossier describes an eight-day trip. The route, price and dates for the next edition are still to be confirmed.
+  plan_note: >-
+    The dossier describes an eight-day trip. The route, price and dates for the
+    next edition are still to be confirmed.
   dossier_link: Open the English trip dossier (PDF)
   itinerary:
-  - day: Day 1
-    text: Arrive in Dehradun and transfer to Rishikesh.
-  - day: Days 2 and 3
-    text: Two days to get comfortable on the classic 16 km stretch of the Ganges.
-  - day: Days 4 to 6
-    text: Paddle from the Bhagirathi into the Ganges, camp on two riverside beaches and finish at Ram Jhula.
-  - day: Days 7 and 8
-    text: Rest day and airport transfer.
+    - day: Day 1
+      text: Arrive in Dehradun and transfer to Rishikesh.
+    - day: Days 2 and 3
+      text: Two days to get comfortable on the classic 16 km stretch of the Ganges.
+    - day: Days 4 to 6
+      text: >-
+        Paddle from the Bhagirathi into the Ganges, camp on two riverside
+        beaches and finish at Ram Jhula.
+    - day: Days 7 and 8
+      text: Rest day and airport transfer.
   extra_title: Guiding, logistics and optional activities
-  extra: The dossier covers guiding, transport, hotels, camps and meals, with kayak hire and a trekking extension also mentioned. Ask the team about required experience, equipment and what is included in the next trip.
+  extra: >-
+    The dossier covers guiding, transport, hotels, camps and meals, with kayak
+    hire and a trekking extension also mentioned. Ask the team about required
+    experience, equipment and what is included in the next trip.
   map_caption: Illustrated map of the 2026 expedition
 valsesia:
   school_title: Kayak school in Valsesia
-  school_intro: Learn to read the river in Valsesia, in the Italian Alps. Whether you are taking your first strokes in moving water or already paddle whitewater, we build on the skills you bring.
-  school_detail: We can work on eddy turns, ferry glides and choosing lines. Tell Chris about your experience and what you want to improve so you can choose a session and a stretch suited to your level and river conditions.
+  school_intro: >-
+    Learn to read the river in Valsesia, in the Italian Alps. Whether you are
+    taking your first strokes in moving water or already paddle whitewater, we
+    build on the skills you bring.
+  school_detail: >-
+    We can work on eddy turns, ferry glides and choosing lines. Tell Chris about
+    your experience and what you want to improve so you can choose a session and
+    a stretch suited to your level and river conditions.
   school_cta: Ask Chris about the school
   school_album: See the Valsesia photo album
   clinics: Kayak clinics · From zero to advanced
   clinic_names:
-  - Single lesson
-  - 2-day course
-  - 3-day course
+    - Single lesson
+    - 2-day course
+    - 3-day course
   where: Where, when and what is included
-  details: On the Sesia and its tributaries, based at Eddyline in Campertogno. Dates depend on participants’ availability, weather and river levels. Each day lasts 6 hours in total, including 3 on the water. Swimming ability is required; all technical equipment is included (helmet, PFD, etc.).
+  details: >-
+    On the Sesia and its tributaries, based at Eddyline in Campertogno. Dates
+    depend on participants’ availability, weather and river levels. Each day
+    lasts 6 hours in total, including 3 on the water. Swimming ability is
+    required; all technical equipment is included (helmet, PFD, etc.).
   goals: Training objectives
   topics:
-  - title: Reading water
-    text: Main current, eddies, eddy lines, rollers, holes and deflectors.
-  - title: Safety
-    text: Swimming in current, defensive and aggressive positions, communication signals, hazard identification, rescue and self-rescue with ropes and technical equipment.
-  - title: Navigation and technique
-    text: Entering the current and eddies, ferry glides, kayak angles, directional and propulsion strokes, scouting and running a river section.
+    - title: Reading water
+      text: Main current, eddies, eddy lines, rollers, holes and deflectors.
+    - title: Safety
+      text: >-
+        Swimming in current, defensive and aggressive positions, communication
+        signals, hazard identification, rescue and self-rescue with ropes and
+        technical equipment.
+    - title: Navigation and technique
+      text: >-
+        Entering the current and eddies, ferry glides, kayak angles, directional
+        and propulsion strokes, scouting and running a river section.
   week: One week kayaking · Complete course
-  week_text: 'A seven-day package for all skill levels. Days do not have to be consecutive: the aim is consistent practice, improved skills and experience for future adventures.'
+  week_text: >-
+    A seven-day package for all skill levels. Days do not have to be
+    consecutive: the aim is consistent practice, improved skills and experience
+    for future adventures.
   includes:
-  - Theory and practical lessons
-  - Guided descents
-  - Transport and logistics
-  - Full technical equipment
-  - Hostel accommodation and bed
+    - Theory and practical lessons
+    - Guided descents
+    - Transport and logistics
+    - Full technical equipment
+    - Hostel accommodation and bed
   pdf: Download kayak programme (English PDF)
   school_photo_1: Kayakers on the riverbank
   school_photo_2: Yellow kayak dropping over a waterfall in Valsesia
   school_photo_3: Blue kayak in a Valsesia rapid
 nosotros:
   about_title: The people behind WET
-  christian: An Italian kayaker and whitewater guide. Christian helped launch WET’s India expeditions and is part of the Govin Kayak team.
+  christian: >-
+    An Italian kayaker and whitewater guide. Christian helped launch WET’s India
+    expeditions and is part of the Govin Kayak team.
   matilde_note: Draft profile · stock photograph
 expediciones:
   exp_title: Expeditions
-  exp_text: In November 2026 the group set out from Rampur on the Alaknanda and reached Rishikesh via the Ganges after three days on the river and two nights camping.
+  exp_text: >-
+    In November 2026 the group set out from Rampur on the Alaknanda and reached
+    Rishikesh via the Ganges after three days on the river and two nights
+    camping.
   read_story: Read in Spanish
   travel: International kayaking trips and expeditions
-  travel_intro: Years of experience on rivers around the world bring together a passion for teaching kayaking and travelling. Programme in collaboration with Govin Kayak, a kayak school based in Spain.
+  travel_intro: >-
+    Years of experience on rivers around the world bring together a passion for
+    teaching kayaking and travelling. Programme in collaboration with Govin
+    Kayak, a kayak school based in Spain.
   trips:
-  - name: Galicia and Portugal
-    season: January to March
-    level: All levels
-  - name: India · Ganges
-    season: November · 3-day expedition
-    level: All levels, according to the programme
-  - name: Peru · Marañón
-    season: October · 8-day expedition
-    level: Intermediate
-  - name: Norway
-    season: August · 7 days
-    level: Intermediate
-  travel_note: Indicative seasons from the brochure. Confirm exact dates, itineraries, availability and requirements with WET. More destinations to discover.
+    - name: Galicia and Portugal
+      season: January to March
+      level: All levels
+    - name: India · Ganges
+      season: November · 3-day expedition
+      level: All levels, according to the programme
+    - name: Peru · Marañón
+      season: October · 8-day expedition
+      level: Intermediate
+    - name: Norway
+      season: August · 7 days
+      level: Intermediate
+  travel_note: >-
+    Indicative seasons from the brochure. Confirm exact dates, itineraries,
+    availability and requirements with WET. More destinations to discover.
 galeria:
   gallery: Life on the river
   open_gallery: View the gallery
   aerial_photos:
-  - Aerial view of a group of kayakers
-  - Kayaks on turquoise water beside a rocky cliff
+    - Aerial view of a group of kayakers
+    - Kayaks on turquoise water beside a rocky cliff
   photos:
-  - The group on the riverbank
-  - Kayaking through the waves
-  - Sunset on the river
-  - Himalayan peaks
+    - The group on the riverbank
+    - Kayaking through the waves
+    - Sunset on the river
+    - Himalayan peaks
   expedition_photos:
-  - Kayaking through a rocky rapid
-  - Boats on a Himalayan beach
-  - Kayakers in the canyon
-  - Turquoise water between rocky walls
-  - Paddling by the riverbank
-  - Packrafts on the beach
-  - Riverside camp
-  - Campfire by the river
-  - Sunset over the mountains
-  - Group briefing before paddling
-  - Kayaks between large boulders
-  - A rapid from above
-  - Paddlers in a line
-  - A channel between rocks
-  - Yellow packrafts on the bank
-  - Looking downstream
-  - Paddle raised
-  - A green kayak in the canyon
-  - A red kayak on the bank
-  - Beside a riverside boulder
-  - Camp seen from the river
-  - Boats on a gravel beach
-  - Getting ready by the river
-  - A packraft near the bank
-  - Carrying river gear
-  - Beside the shuttle vehicle
-  - Paddling past a riverside building
-  - Kayaks beneath a cliff
-  - Scouting the rapid
-  - Paddlers on the riverbank
+    - Kayaking through a rocky rapid
+    - Boats on a Himalayan beach
+    - Kayakers in the canyon
+    - Turquoise water between rocky walls
+    - Paddling by the riverbank
+    - Packrafts on the beach
+    - Riverside camp
+    - Campfire by the river
+    - Sunset over the mountains
+    - Group briefing before paddling
+    - Kayaks between large boulders
+    - A rapid from above
+    - Paddlers in a line
+    - A channel between rocks
+    - Yellow packrafts on the bank
+    - Looking downstream
+    - Paddle raised
+    - A green kayak in the canyon
+    - A red kayak on the bank
+    - Beside a riverside boulder
+    - Camp seen from the river
+    - Boats on a gravel beach
+    - Getting ready by the river
+    - A packraft near the bank
+    - Carrying river gear
+    - Beside the shuttle vehicle
+    - Paddling past a riverside building
+    - Kayaks beneath a cliff
+    - Scouting the rapid
+    - Paddlers on the riverbank
   school_gallery: Kayak training and travel
   school_photos:
-  - Kayakers on a river between mountains
-  - Turquoise river from above
-  - Whitewater kayaker
-  - Kayak in a rapid
-  - Waterfall descent
-  - Kayaks on a drop
-  - Mountain river and rapids
-  - Paddling at sunset
-  - Kayak transport
-  - Kayaking on a big-water river
+    - Kayakers on a river between mountains
+    - Turquoise river from above
+    - Whitewater kayaker
+    - Kayak in a rapid
+    - Waterfall descent
+    - Kayaks on a drop
+    - Mountain river and rapids
+    - Paddling at sunset
+    - Kayak transport
+    - Kayaking on a big-water river
 blog:
   blog_title: Stories from the river
   stories:
-  - Three days on the Alaknanda and Ganges
-  - Kayak expeditions in India
+    - Three days on the Alaknanda and Ganges
+    - Kayak expeditions in India
 colaboradores:
   partners_title: Partners
   partners_text: We share the river with guides, schools and whitewater communities.
   partners_desc:
-  - Packraft association and community documenting routes and expeditions.
-  - Kayak school and guiding team active in Galicia and Gredos, with Alfredo Govinda (Fredy).
+    - Packraft association and community documenting routes and expeditions.
+    - >-
+      Kayak school and guiding team active in Galicia and Gredos, with Alfredo
+      Govinda (Fredy).
   partner_example: Example partner
   partner_visit: Visit website
 contacto:
   contact_title: Let’s talk about your next river
-  contact_text: Message us about upcoming dates, paddling experience or expedition equipment.
+  contact_text: >-
+    Message us about upcoming dates, paddling experience or expedition
+    equipment.
   contact_button: Message Christian on WhatsApp
   call: Call Chris
   email: Email
@@ -189,55 +234,124 @@ formulario:
   norway: Norway
   other: Other enquiry
   message: Message
-  data_note: Your details will be sent through Web3Forms to wetexpeditions@gmail.com to reply to your enquiry.
+  data_note: >-
+    Your details will be sent through Web3Forms to wetexpeditions@gmail.com to
+    reply to your enquiry.
   send: Send enquiry
   form_sending: Sending enquiry…
   form_sent: Enquiry sent
   form_success: Thank you! Your enquiry has been submitted.
-  form_error: Delivery could not be confirmed. Try again or contact us by email or WhatsApp.
+  form_error: >-
+    Delivery could not be confirmed. Try again or contact us by email or
+    WhatsApp.
   form_new: Send another enquiry
-  form_pending: Until direct delivery is activated, the form opens your email app with the enquiry ready. Send it there.
+  form_pending: >-
+    Until direct delivery is activated, the form opens your email app with the
+    enquiry ready. Send it there.
   open_email: Prepare email
 legal:
   legal_info: Legal information
   legal_draft: Draft information. Operator details and wording are pending review.
   privacy: Privacy policy
   privacy_sections:
-  - title: WhatsApp enquiries
-    text: If you message us, we use your contact details and message to handle the enquiry. WhatsApp has its own privacy policy.
-  - title: Web form
-    text: The form uses Web3Forms to forward your name, email, activity and message to wetexpeditions@gmail.com. Contact that address for privacy enquiries. The operator’s legal identity and retention periods remain to be validated.
-  - title: Data, purpose and lawful basis
-    text: An expedition enquiry may include your name, contact details, message and paddling experience. Data necessary to answer a quote request or manage a booking may be processed for pre-contractual steps or to perform the contract. Legal requirements apply to tax and safety records.
-  - title: Health and emergencies
-    text: Avoid sending medical reports, passports or other people’s details with your initial enquiry. If a trip requires health information or an emergency contact, you will be told what is needed, how to send it and who can access it. Health information requires an additional lawful condition and restricted access.
-  - title: Providers and trips outside the EEA
-    text: Arranging a trip may require sharing limited details with guides, accommodation, transport or assistance providers. The recipients or their categories and applicable safeguards for international transfers must be identified before collection.
-  - title: Retention and your rights
-    text: Enquiries are kept as needed to respond and handle possible claims. Booking records are also subject to applicable legal requirements. Where applicable, you may request access, correction, erasure, restriction or portability, object to processing, withdraw consent and lodge a complaint with the competent authority. The controller’s contact details and specific retention criteria are pending publication.
+    - title: WhatsApp enquiries
+      text: >-
+        If you message us, we use your contact details and message to handle the
+        enquiry. WhatsApp has its own privacy policy.
+    - title: Web form
+      text: >-
+        The form uses Web3Forms to forward your name, email, activity and
+        message to wetexpeditions@gmail.com. Contact that address for privacy
+        enquiries. The operator’s legal identity and retention periods remain to
+        be validated.
+    - title: Data, purpose and lawful basis
+      text: >-
+        An expedition enquiry may include your name, contact details, message
+        and paddling experience. Data necessary to answer a quote request or
+        manage a booking may be processed for pre-contractual steps or to
+        perform the contract. Legal requirements apply to tax and safety
+        records.
+    - title: Health and emergencies
+      text: >-
+        Avoid sending medical reports, passports or other people’s details with
+        your initial enquiry. If a trip requires health information or an
+        emergency contact, you will be told what is needed, how to send it and
+        who can access it. Health information requires an additional lawful
+        condition and restricted access.
+    - title: Providers and trips outside the EEA
+      text: >-
+        Arranging a trip may require sharing limited details with guides,
+        accommodation, transport or assistance providers. The recipients or
+        their categories and applicable safeguards for international transfers
+        must be identified before collection.
+    - title: Retention and your rights
+      text: >-
+        Enquiries are kept as needed to respond and handle possible claims.
+        Booking records are also subject to applicable legal requirements. Where
+        applicable, you may request access, correction, erasure, restriction or
+        portability, object to processing, withdraw consent and lodge a
+        complaint with the competent authority. The controller’s contact details
+        and specific retention criteria are pending publication.
   cookies: Cookie policy
   cookies_sections:
-  - title: Use on this site
-    text: The WET site code does not set analytics or advertising cookies. Hosting cookies are pending review.
-  - title: External links
-    text: Sites such as WhatsApp, Instagram and YouTube may apply their own policies when you open them.
-  - title: Essential cookies and server logs
-    text: Strictly necessary technologies may deliver pages or protect the site. The host may also log requests, IP addresses and errors to operate the service. Server logs are managed separately from browser storage.
-  - title: Third-party services and content
-    text: WhatsApp, Instagram and partner sites are opened through links. Once you follow a link, the external provider may identify visitors or use its own technologies under its own policy.
-  - title: Preferences and future changes
-    text: You can delete or block cookies in your browser. If non-essential technologies requiring consent are added, their purpose, provider and duration will be explained, with options to accept, refuse and withdraw consent.
+    - title: Use on this site
+      text: >-
+        The WET site code does not set analytics or advertising cookies. Hosting
+        cookies are pending review.
+    - title: External links
+      text: >-
+        Sites such as WhatsApp, Instagram and YouTube may apply their own
+        policies when you open them.
+    - title: Essential cookies and server logs
+      text: >-
+        Strictly necessary technologies may deliver pages or protect the site.
+        The host may also log requests, IP addresses and errors to operate the
+        service. Server logs are managed separately from browser storage.
+    - title: Third-party services and content
+      text: >-
+        WhatsApp, Instagram and partner sites are opened through links. Once you
+        follow a link, the external provider may identify visitors or use its
+        own technologies under its own policy.
+    - title: Preferences and future changes
+      text: >-
+        You can delete or block cookies in your browser. If non-essential
+        technologies requiring consent are added, their purpose, provider and
+        duration will be explained, with options to accept, refuse and withdraw
+        consent.
   legal_notice: Legal notice
   legal_notice_sections:
-  - title: Site operator
-    text: Whitewater Expedition Travel is the project name. The legal identity, address and registration details are pending confirmation.
-  - title: Expedition information
-    text: Confirm dates, prices, requirements and booking terms for each trip directly with Chris.
-  - title: Booking and contracted services
-    text: Before paying, confirm in writing who organises and invoices the trip, the total price, included services, local providers, change and cancellation terms, and the assistance channel. Where an offer qualifies as a package, applicable package travel rights and obligations apply.
-  - title: Skill, equipment and decisions on the river
-    text: Whitewater expeditions involve a risk of serious injury. River levels, weather, obstacles and access can change during a trip. Trip details should specify fitness, experience, equipment and participation requirements. The trip leader may change sections, require a portage or suspend paddling for safety, subject to the applicable contract terms and legal rights.
-  - title: Insurance, rescue and assistance
-    text: Before booking, verify in writing that your policy covers whitewater kayaking at the relevant grade and destination, search and rescue, evacuation, medical assistance and repatriation. Calls and emergency access may be limited in remote areas. Confirm applicable permits, who handles assistance and any insurance the organiser provides.
-  - title: Liability and use of materials
-    text: Acknowledging the inherent risks does not remove the organiser’s legal obligations or travellers’ rights. Trip reports, pictures and maps describe expeditions and are not navigation instructions. Reuse of materials is subject to rights holders’ terms and applicable licences.
+    - title: Site operator
+      text: >-
+        Whitewater Expedition Travel is the project name. The legal identity,
+        address and registration details are pending confirmation.
+    - title: Expedition information
+      text: >-
+        Confirm dates, prices, requirements and booking terms for each trip
+        directly with Chris.
+    - title: Booking and contracted services
+      text: >-
+        Before paying, confirm in writing who organises and invoices the trip,
+        the total price, included services, local providers, change and
+        cancellation terms, and the assistance channel. Where an offer qualifies
+        as a package, applicable package travel rights and obligations apply.
+    - title: Skill, equipment and decisions on the river
+      text: >-
+        Whitewater expeditions involve a risk of serious injury. River levels,
+        weather, obstacles and access can change during a trip. Trip details
+        should specify fitness, experience, equipment and participation
+        requirements. The trip leader may change sections, require a portage or
+        suspend paddling for safety, subject to the applicable contract terms
+        and legal rights.
+    - title: Insurance, rescue and assistance
+      text: >-
+        Before booking, verify in writing that your policy covers whitewater
+        kayaking at the relevant grade and destination, search and rescue,
+        evacuation, medical assistance and repatriation. Calls and emergency
+        access may be limited in remote areas. Confirm applicable permits, who
+        handles assistance and any insurance the organiser provides.
+    - title: Liability and use of materials
+      text: >-
+        Acknowledging the inherent risks does not remove the organiser’s legal
+        obligations or travellers’ rights. Trip reports, pictures and maps
+        describe expeditions and are not navigation instructions. Reuse of
+        materials is subject to rights holders’ terms and applicable licences.
